@@ -52,6 +52,8 @@ export default async function Details({ params, searchParams }: Props) {
   const query = await searchParams
   const result = tripSchema.safeParse(query)
   const branch = branchFor(c.branch)
+  const phone = site.fleet.find((car) => car.slug === c.slug)?.bookingContact
+  const bookingContacts = phone ? { call: phone, whatsapp: phone } : contacts
   if (query.area && query.area !== branch.area) notFound()
   const trip = { ...result.data, area: branch.area }
   const half = halfDayRate(c)
@@ -150,7 +152,7 @@ export default async function Details({ params, searchParams }: Props) {
                 <p className="mt-3 font-semibold">Book by WhatsApp or phone</p>
               )}
             </div>
-            <ContactButtons numbers={contacts} car={c.name} trip={trip} className="flex-wrap" />
+            <ContactButtons numbers={bookingContacts} car={c.name} trip={trip} className="flex-wrap" />
           </div>
         </section>
       </div>

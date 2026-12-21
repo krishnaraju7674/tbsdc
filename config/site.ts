@@ -14,6 +14,7 @@ export const site = {
     {
       name: "Mahindra Thar",
       slug: "mahindra-thar",
+      bookingContact: "919392674485",
       category: "SUV",
       colour: "Black",
       daily: 3500,
@@ -24,6 +25,7 @@ export const site = {
     {
       name: "Maruti Suzuki Baleno",
       slug: "maruti-suzuki-baleno",
+      bookingContact: "919392674485",
       category: "Hatchback",
       colour: "Blue",
       daily: 2200,
@@ -34,6 +36,7 @@ export const site = {
     {
       name: "Toyota Glanza",
       slug: "toyota-glanza",
+      bookingContact: "916303485913",
       category: "Hatchback",
       colour: "White",
       daily: 2200,
@@ -44,6 +47,7 @@ export const site = {
     {
       name: "Maruti Suzuki Swift",
       slug: "maruti-suzuki-swift",
+      bookingContact: "919989631159",
       category: "Hatchback",
       colour: null,
       daily: 2200,
