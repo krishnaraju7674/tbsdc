@@ -19,8 +19,11 @@ export const site = {
   timezone: "Asia/Kolkata",
   currency: "INR",
   bucket: "car-photos",
-  // Replace with exact map coordinates if available.
-  mapQuery: "",
+  pickupMap: {
+    url: "https://maps.app.goo.gl/BoCK3QciaytNa83g8",
+    latitude: 17.4895687,
+    longitude: 78.6101532,
+  },
   // The three options in the brief are enquiry topics until rates are supplied.
   plans: ["120 km", "300 km", "Unlimited km"],
   offers: [] as { title: string; description: string }[],
@@ -50,9 +53,9 @@ export const site = {
 
 export const pickup = [site.locality, site.district].join(", ")
 export const address = [pickup, site.state + " " + site.postcode, site.country].join(", ")
-const query = encodeURIComponent(site.mapQuery || address)
-export const directions = "https://www.google.com/maps/search/?api=1&query=" + query
-export const mapSrc = "https://maps.google.com/maps?q=" + query + "&z=14&output=embed"
+export const directions = site.pickupMap.url
+const pin = [site.pickupMap.latitude, site.pickupMap.longitude].join(",")
+export const mapSrc = "https://maps.google.com/maps?q=" + encodeURIComponent(pin) + "&z=17&output=embed"
 
 export const navigation = [
   ["Home", "/"],
@@ -66,7 +69,7 @@ export const navigation = [
 export const faq = [
   [
     "Where can I pick up a car?",
-    "Our location is " + address + ". Check the exact meeting point with our team before you travel.",
+    "Our location is " + address + ". Use the map below for the exact pickup point.",
   ],
   [
     "Can I collect a car at night?",

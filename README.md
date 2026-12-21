@@ -74,7 +74,7 @@ Before release, test with a separate staging project. Confirm access is denied t
 
 ## Replace or confirm before launch
 
-- The supplied name, Nagaram address and 24-hour opening are configured. The map uses the area address. Set `mapQuery` to the confirmed pickup pin.
+- The supplied name, Nagaram address, 24-hour opening and [pickup pin](https://maps.app.goo.gl/BoCK3QciaytNa83g8) are configured. If the location changes, update both the shared link and the coordinates in `site.pickupMap`.
 - Provide both contact numbers. No number from the reference business has been used.
 - Replace the sample branding, illustrated banner, fleet names, specs, colours and photos. The generated WebP files are in [public](public) and [public/fleet](public/fleet). See [artwork prompts and provenance](docs/artwork.md).
 - Enter verified rates, applicable weekend days and deposits. Confirm plan availability, included distance, extra hours and kilometres, grace periods, late fees, damage cover, delivery and zero-deposit terms. These are enquiry topics only.

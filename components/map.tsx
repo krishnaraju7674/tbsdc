@@ -21,7 +21,7 @@ export function AreaMap() {
     <div ref={container} className="rounded-2xl overflow-hidden h-64 bg-muted border">
       {visible && (
         <iframe
-          title={site.locality + " area map"}
+          title={site.name + " pickup location"}
           className="w-full h-full"
           src={mapSrc}
           referrerPolicy="no-referrer-when-downgrade"

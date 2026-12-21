@@ -3,6 +3,21 @@ import { test, expect } from "@playwright/test"
 test.beforeEach(async ({ page }) => {
   await page.route("https://maps.google.com/**", (route) => route.abort())
 })
+test("directions and embedded maps use the supplied pickup pin", async ({ page }) => {
+  const url = "https://maps.app.goo.gl/BoCK3QciaytNa83g8"
+  for (const path of ["/", "/about", "/contact"]) {
+    await page.goto(path)
+    const link = page.getByRole("link", { name: "Get directions" })
+    await expect(link).toHaveAttribute("href", url)
+    await link.scrollIntoViewIfNeeded()
+    const frame = page.locator("iframe[title*='pickup location']")
+    await expect(frame).toHaveAttribute("src", /output=embed/)
+    const src = new URL((await frame.getAttribute("src"))!)
+    expect(src.searchParams.get("q")).toBe("17.4895687,78.6101532")
+  }
+  await page.getByRole("button", { name: "Call us" }).first().click()
+  await expect(page.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", url)
+})
 test("home, photo gallery, date selection and car enquiry", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(e.message))
