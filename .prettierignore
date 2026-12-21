@@ -1,0 +1,7 @@
+.local
+.next
+test-results
+playwright-report
+package-lock.json
+db/migrations
+next-env.d.ts

@@ -1,0 +1,47 @@
+// Public business details. Never place keys or database URLs here.
+export const site = {
+  name: "Tulja Bhavani Self Drive Cars",
+  brand: "Tulja Bhavani",
+  tagline: "Self Drive Cars",
+  logo: "/mark.svg",
+  hero: "/hyderabad.webp",
+  colors: { primary: "#007654", hover: "#005f45", ink: "#111e29", tint: "#e7f7f1", whatsapp: "#087d45" },
+  city: "Hyderabad",
+  locality: "Nagaram",
+  district: "Secunderabad",
+  state: "Telangana",
+  postcode: "500083",
+  country: "India",
+  hours: "Open 24 hours",
+  timezone: "Asia/Kolkata",
+  currency: "INR",
+  bucket: "car-photos",
+  // Replace with exact map coordinates if available.
+  mapQuery: "",
+  // The three options in the brief are enquiry topics until rates are supplied.
+  plans: ["120 km", "300 km", "Unlimited km"],
+  offers: [] as {title: string; description: string}[],
+  policies: {
+    "cancellation-and-refund": {label:"Cancellation & refunds", prompt:"cancellation deadlines, refund amounts and processing times", body:""},
+    terms: {label:"Rental terms", prompt:"driver eligibility, security deposit, permitted travel and return conditions", body:""},
+    privacy: {label:"Privacy", prompt:"how your contact details and documents are used, stored and deleted",body:""},
+    "documents-required": {label:"Documents required",prompt:"which documents to bring and how they will be verified", body:""}
+  }
+}
+
+export const pickup = [site.locality,site.district].join(", ")
+export const address = [pickup,site.state+" "+site.postcode,site.country].join(", ")
+const query=encodeURIComponent(site.mapQuery || address)
+export const directions="https://www.google.com/maps/search/?api=1&query="+query
+export const mapSrc="https://maps.google.com/maps?q="+query+"&z=14&output=embed"
+
+export const navigation = [
+  ["Home","/"], ["Our cars","/cars"], ["Offers","/offers"], ["Pricing","/pricing"], ["About us","/about"], ["Contact","/contact"]
+] as const
+
+export const faq = [
+  ["Where can I pick up a car?", "Our location is "+address+". Check the exact meeting point with our team before you travel."],
+  ["Can I collect a car at night?", "Our "+site.locality+" location is open 24 hours. Ask the team to confirm your car and pickup time."],
+  ["How do I check a car for my dates?", "Choose your pickup and return times, open a car and share the trip details with our team. Browsing cars or sending an enquiry does not reserve one."],
+  ["What’s included in a quote?", "Ask for the 24-hour rate, kilometre allowance, deposit and any delivery, damage cover or late return charges for your dates."],
+] as const

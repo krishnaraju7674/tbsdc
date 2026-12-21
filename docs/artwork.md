@@ -1,0 +1,23 @@
+# Sample artwork
+
+Generated with the built-in imagegen tool. These are illustrative images, not photographs of business inventory. The panorama is saved in `public/hyderabad.webp`. The two catalogue sheets are split by cell and packaged as WebP files in `public/fleet/` (front and side views).
+
+## Hero prompt
+
+Use case: ads-marketing. Generate a single ultra-wide 3:1 panoramic cinematic automotive photograph for the full bleed hero of a premium self-drive rental website. No text or graphical overlays. An actual photoreal vivid glossy cherry RED 2024 Hyundai Creta Indian SUV with black roof, beautiful clean detailed grille, wheels and slim white running lights, photographed low from the front three-quarter, nose pointing to the LEFT toward the viewer, fully visible and grounded on smooth asphalt on a scenic wide empty lakeside road in Hyderabad. Place car across the RIGHT HALF, centered at 74% horizontally, car spanning 40% of overall image width from 54% to 94%, tyres at about 81% height. Leave extra road under wheels. Scenic view of Hyderabad's distinctive Durgam Cheruvu white cable-stayed bridge with cables fanning out visible BEHIND the car, lake and distant modern glass office towers and lush green trees at the far right. Bright airy warm early morning, beautiful pale sky with soft peach sun light and light blue upper sky, subtle golden reflections, soft hazy distance, warm slightly motion blurred asphalt foreground with white painted lane stripe. The LEFT 45% must be very bright, creamy mist pale almost white negative space with only a subtle faint distant lake and skyline nearly invisible in the sunlight on the horizon, for later dark text overlay. Stunning high-end commercial car campaign, realistic, crisp, beautifully color graded. No people, no other vehicles, no captions or text, blank number plate.
+
+## Front view prompt
+
+Use case: product-mockup. One photographic fleet catalogue sprite sheet for a car rental site, landscape 3:2 aspect ratio at high resolution, with exactly NINE immaculate different Indian cars in a precise 3 column by 3 row evenly spaced rectangular grid. EACH CELL same size with ONE fully visible car exactly CENTERED, 80% of its cell width and margins on all sides, nose pointing LEFT in a consistent front three-quarter view. All photographed at headlight level in the same clean bright white seamless studio, solid pure white background throughout with subtle short realistic grey contact shadows under tires. No visible tile edges, no lines, no writing, no captions, blank registration plates. High contrast photorealistic crisp professional manufacturer product shots with beautiful reflections. 
+Top row from left to right: sporty vivid RED Maruti Suzuki Swift hatchback with black roof; a pearl WHITE Hyundai Creta new shape 2024 SUV with black roof; deep royal metallic BLUE Maruti Suzuki Baleno hatchback.
+Middle row from left to right: silver Maruti Suzuki Dzire compact sedan; black Mahindra Thar 3-door SUV; pearl white Maruti Suzuki Ertiga MPV. 
+Bottom row from left to right: bronze orange Tata Punch crossover SUV; gunmetal dark grey Kia Seltos SUV; white Honda City sedan.
+Strict balanced even grid. No cropped cars. No text.
+
+## Side view prompt
+
+Use case: product-mockup. One photographic fleet catalogue sprite sheet for a car rental site, landscape 3:2 aspect ratio at high resolution, with exactly NINE immaculate different Indian cars in a precise 3 column by 3 row evenly spaced rectangular grid. EACH CELL same size with ONE fully visible car exactly CENTERED, 80% of its cell width and margins on all sides, EXACT side profile photo with nose pointing to the LEFT, both wheels in line. View straight at driver side, no front grille visible. All photographed at door handle level in the same clean bright white seamless studio, solid pure white background throughout with subtle short realistic grey contact shadows under tires. No visible tile edges, no lines, no writing, no captions, blank registration plates. High contrast photorealistic crisp professional manufacturer product shots with beautiful reflections. 
+Top row from left to right: sporty vivid RED Maruti Suzuki Swift hatchback with black roof; a pearl WHITE Hyundai Creta new shape 2024 SUV with black roof; deep royal metallic BLUE Maruti Suzuki Baleno hatchback.
+Middle row from left to right: silver Maruti Suzuki Dzire compact sedan; black Mahindra Thar 3-door SUV; pearl white Maruti Suzuki Ertiga MPV. 
+Bottom row from left to right: bronze orange Tata Punch crossover SUV; gunmetal dark grey Kia Seltos SUV; white Honda City sedan.
+Strict balanced even grid. No cropped cars. No text.
