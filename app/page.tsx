@@ -9,9 +9,9 @@ import {
   CarFront,
   MessageCircle,
 } from "lucide-react"
-import { pickup, site,faq } from "@/config/site"
-import {Areas,Reviews} from "@/components/guides"
-import {RentalSchema,Questions} from "@/components/structured"
+import { pickup, site, faq } from "@/config/site"
+import { Areas, Reviews } from "@/components/guides"
+import { RentalSchema, Questions } from "@/components/structured"
 import { fleet } from "@/lib/inventory"
 import { CardGrid } from "@/components/cards"
 import { SearchBar } from "@/components/search"
@@ -132,10 +132,10 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <RentalSchema/>
-      <Questions items={faq}/>
-      <Areas/>
-      <Reviews/>
+      <RentalSchema />
+      <Questions items={faq} />
+      <Areas />
+      <Reviews />
       <FAQ />
       <Location />
     </>

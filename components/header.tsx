@@ -172,7 +172,10 @@ export function Header({ numbers }: { numbers: Numbers }) {
             </span>
           </span>
         </Link>
-        <nav aria-label="Main navigation" className="hidden xl:flex gap-5 items-center whitespace-nowrap">
+        <nav
+          aria-label="Main navigation"
+          className="hidden xl:flex gap-5 items-center whitespace-nowrap"
+        >
           {links()}
         </nav>
         <div className="hidden md:block ml-auto xl:ml-0">
@@ -218,4 +221,3 @@ export function MobileContacts({ numbers }: { numbers: Numbers }) {
     </div>
   )
 }
-
