@@ -15,8 +15,12 @@ test("directions and embedded maps use the supplied pickup pin", async ({ page }
     const src = new URL((await frame.getAttribute("src"))!)
     expect(src.searchParams.get("q")).toBe("17.4895687,78.6101532")
   }
-  await page.getByRole("button", { name: "Call us" }).first().click()
-  await expect(page.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", url)
+  await expect(page.locator("main").getByText("+91 93926 74485")).toHaveAttribute(
+    "href",
+    "tel:+919392674485",
+  )
+  for (const link of await page.getByRole("link", { name: "Call us" }).all())
+    await expect(link).toHaveAttribute("href", "tel:+919392674485")
 })
 test("home, photo gallery, date selection and car enquiry", async ({ page }) => {
   const errors: string[] = []
@@ -40,9 +44,11 @@ test("home, photo gallery, date selection and car enquiry", async ({ page }) => 
   await page.getByRole("link", { name: "View car", exact: true }).first().click()
   await expect(page).toHaveURL(/cars\/mahindra-thar\?.*start=.*end=/)
   await expect(page.getByText(/IST$/).first()).toBeVisible()
-  await page.getByRole("main").getByRole("button", { name: "WhatsApp" }).click()
-  await expect(page.getByRole("dialog")).toContainText("published")
-  await page.getByRole("button", { name: "Close", exact: true }).click()
+  const wa = page.getByRole("main").getByRole("link", { name: "WhatsApp" })
+  await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/919392674485\?text=/)
+  expect(new URL((await wa.getAttribute("href"))!).searchParams.get("text")).toMatch(
+    /Mahindra Thar.*IST/,
+  )
   expect(errors).toEqual([])
 })
 test("changing car type immediately shows only that type", async ({ page }) => {
@@ -73,8 +79,8 @@ test("changing car type immediately shows only that type", async ({ page }) => {
 test("live filters combine, survive refresh and reset without losing trip dates", async ({ page }) => {
   await page.goto("/cars?start=2099-04-10T10%3A00&end=2099-04-12T10%3A00")
   await page.getByLabel("All types").selectOption("SUV")
-  await expect(page.locator("article")).toContainText("₹2,200")
-  await page.getByLabel("Maximum price per 24 hours").fill("1300")
+  await expect(page.locator("article")).toContainText("₹3,500")
+  await page.getByLabel("Maximum price per 24 hours").fill("2200")
   await expect(page.getByText(/No cars match/)).toBeVisible()
   await page.getByLabel("Maximum price per 24 hours").fill("")
   await expect(page.locator("article h3")).toHaveText(["Mahindra Thar"])
@@ -124,4 +130,16 @@ test("public routes fit the viewport and admin is protected", async ({ page }) =
   await expect(page.getByRole("button", { name: "Sign in" })).toBeDisabled()
   await expect(page.getByText("Save car")).toHaveCount(0)
   expect((await page.goto("/cars/no-such-car"))?.status()).toBe(404)
+})
+test("12 and 24 hour prices match across the fleet and pricing table", async ({ page }) => {
+  for (const path of ["/cars", "/pricing"]) {
+    await page.goto(path)
+    const rows = page.locator(path === "/cars" ? "article" : "tbody tr")
+    await expect(rows).toHaveCount(4)
+    for (const model of ["Thar", "Baleno", "Swift", "Glanza"]) {
+      const row = rows.filter({ hasText: model })
+      await expect(row).toContainText(model === "Thar" ? "₹2,500" : "₹1,200")
+      await expect(row).toContainText(model === "Thar" ? "₹3,500" : "₹2,200")
+    }
+  }
 })

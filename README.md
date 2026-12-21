@@ -26,8 +26,8 @@ Keep `.env.local` out of Git. Never paste a database connection string, admin pa
 | --- | --- |
 | `DEMO_MODE` | Set to `true` for the sample fleet. Use `false` for database inventory and the admin area. |
 | `SITE_URL` | Absolute canonical origin of the website, including HTTPS on Vercel. |
-| `CALL_NUMBER` | Verified international number with country code and digits only. Blank opens a directions notice. |
-| `WHATSAPP_NUMBER` | Verified WhatsApp number in the same format. Blank opens a directions notice. |
+| `CALL_NUMBER` | Verified international number with country code and digits only. Blank uses the configured main number. |
+| `WHATSAPP_NUMBER` | Verified WhatsApp number in the same format. Blank uses the configured main number. |
 | `DATABASE_URL` | Server-only Supabase Postgres URL with a role allowed to read and manage the fleet. Use a pooler URL for Vercel and a direct or session connection for migrations. |
 | `SUPABASE_URL` | Project URL without a trailing slash. Required at build time for the public image allowlist. |
 | `SUPABASE_PUBLISHABLE_KEY` | Project publishable key for Auth and Storage. No service-role key is required. |
@@ -41,7 +41,7 @@ Keep `.env.local` out of Git. Never paste a database connection string, admin pa
 2. Run `npm run db:migrate` against the intended project. The checked-in migration creates `cars` with row-level security and no general client access. Use `npm run db:generate` after changes to [the schema](db/schema.ts) and review generated SQL before applying it.
 3. Enable email and password sign-in. Provision the staff user in Supabase Auth. Put that user's UUID in `ADMIN_USER_IDS`. There is no public registration page and no default login. The server verifies the user and allowlist on every admin read and write.
 4. In the Supabase SQL editor, run [db/storage.sql](db/storage.sql) once. First replace `array[]::uuid[]` with a list in the form `array['actual-staff-uuid']::uuid[]` using the same trusted UUIDs. For later staff changes, update the existing insert policy as well as the environment. Verify the `car-photos` bucket is public and no other policies grant untrusted write access.
-5. Apply migration 0004 and run `npm run db:seed` to create four **unpublished** drafts from the owner fleet in [config/site.ts](config/site.ts). Conflicting IDs or slugs are skipped. Check any old sample drafts with matching slugs before publishing. Demo mode displays these four vehicles without database access. Thar is ₹2,200 per 24 hours and Baleno, Glanza and Swift are ₹1,300 each. A single rate currently applies all week. Confirm fuel, seats, gearbox, colours, deposit and availability in admin and provide a privacy-checked Swift photo before publishing. Only the ten redacted WebP copies belong on the site. Never upload originals with readable plates, including background vehicles.
+5. Apply migration 0004 and run `npm run db:seed` to create four **unpublished** drafts from the owner fleet in [config/site.ts](config/site.ts). Conflicting IDs or slugs are skipped. Check any old sample drafts with matching slugs before publishing. Demo mode displays these four vehicles without database access. Thar costs ₹2,500 for 12 hours and ₹3,500 for 24 hours. The five-seater Baleno, Glanza and Swift cost ₹1,200 for 12 hours and ₹2,200 for 24 hours. The 12-hour offers are for direct enquiries only. A single rate currently applies all week. Confirm fuel, seats, gearbox, colours, deposit and availability in admin and provide a privacy-checked Swift photo before publishing. Only the ten redacted WebP copies belong on the site. Never upload originals with readable plates, including background vehicles.
 6. Restart and visit [admin](http://localhost:3000/admin). Add a vehicle or edit a draft. Give each physical car a unique URL slug that includes its model. Check the specs, remove sample illustrations, upload a real photo and select Published. Select Featured to include it on the homepage. Each save accepts one JPEG, PNG or WebP up to 4 MB and 24 megapixels. The server decodes, resizes and converts it to WebP. Up to ten images are supported.
 7. Enter prices in rupees. Amounts are stored in integer paise. The standard rate alone applies every day. To use a weekend rate set both rates and choose the days. Leave prices empty to show “Price on request”. A blank deposit means unconfirmed. A zero deposit is an explicit policy choice. Vehicles without rates are excluded from budget searches.
 
@@ -77,7 +77,7 @@ Before release, test with a separate staging project. Confirm access is denied t
 ## Replace or confirm before launch
 
 - The supplied name, Nagaram address, 24-hour opening and [pickup pin](https://maps.app.goo.gl/BoCK3QciaytNa83g8) are configured. If the location changes, update both the shared link and the coordinates in `site.pickupMap`.
-- Provide both contact numbers. No number from the reference business has been used.
+- Both contact links use +91 93926 74485 by default.
 - Review the sample branding and illustrated banner. The owner gallery uses verified-prefixed WebP files. Legacy sample illustrations are unused by the fleet. The generated WebP files are in [public](public) and [public/fleet](public/fleet). See [artwork prompts and provenance](docs/artwork.md).
 - Enter verified rates, applicable weekend days and deposits. Confirm plan availability, included distance, extra hours and kilometres, grace periods, late fees, damage cover, delivery and zero-deposit terms. Configure approved rates in the rental dashboard.
 - Supply current offers and the approved cancellation and refund, terms, privacy and document policies. Empty policy pages are marked pending and excluded from indexing. Check the FAQ wording.
