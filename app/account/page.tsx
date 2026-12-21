@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { and, desc, eq, isNotNull } from "drizzle-orm"
+import { and, desc, eq, isNotNull, sql } from "drizzle-orm"
 import { database } from "@/db/connection"
 import { cars } from "@/db/schema"
 import { slots } from "@/db/rental"
@@ -33,7 +33,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       </section>
     )
   const rows = await database()
-    .select({ s: slots, name: cars.name, x: extensions, review: reviews.booking })
+    .select({
+      s: slots,
+      name: cars.name,
+      x: extensions,
+      review: reviews.booking,
+      now: sql`extract(epoch from now())*1000`.mapWith(Number),
+    })
     .from(slots)
     .innerJoin(cars, eq(cars.id, slots.car))
     .leftJoin(extensions, eq(extensions.booking, slots.id))
@@ -59,8 +65,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           Find your first car →
         </Link>
       )}
-      {rows.map(({ s, name, x, review }) => {
-        const status = s.status === "hold" && Number(s.expires) <= Date.now() ? "expired" : s.status
+      {rows.map(({ s, name, x, review, now }) => {
+        const status = s.status === "hold" && Number(s.expires) <= now ? "expired" : s.status
         return (
           <article key={s.id} className="panel space-y-4">
             <p className="kicker">{status.replaceAll("_", " ")}</p>
@@ -79,7 +85,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                 View invoice →
               </Link>
             )}
-            {["confirmed", "out"].includes(status) && +s.end > Date.now() && (
+            {["confirmed", "out"].includes(status) && +s.end > now && (
               <form action={changeTrip} className="space-y-3">
                 <input type="hidden" name="booking" value={s.id} />
                 {x && +x.original === +s.end && (
@@ -117,7 +123,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                 )}
               </form>
             )}
-            {status === "confirmed" && +s.start > Date.now() && (
+            {status === "confirmed" && +s.start > now && (
               <details>
                 <summary className="cursor-pointer py-3">Cancel booking</summary>
                 <form action={changeTrip} className="space-y-3">

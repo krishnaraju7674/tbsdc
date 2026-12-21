@@ -20,7 +20,7 @@ export async function changeTrip(f: FormData) {
   try {
     const booking = z.uuid().parse(f.get("booking"))
     const op = z.enum(["cancel", "review", "request", "accept"]).parse(f.get("op"))
-    if (op === "accept") await expire()
+    if (op === "accept" || op === "request") await expire()
     await database().transaction(async (tx) => {
       const [s] = await tx
         .select()

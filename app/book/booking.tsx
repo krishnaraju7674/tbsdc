@@ -1,5 +1,6 @@
 "use client"
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { ShieldCheck, MapPin, LockKeyhole } from "lucide-react"
@@ -21,6 +22,7 @@ export function Booking({
   pass: boolean
   delivery: boolean
 }) {
+  const router = useRouter()
   const [plan, choose] = useState("120"),
     [damage, cover] = useState(false),
     [deliver, ship] = useState(false)
@@ -57,7 +59,7 @@ export function Booking({
       else if (result.price) {
         set(result.price)
         km(result.distance)
-      } else if (result.id) window.location.assign("/book/" + result.id)
+      } else if (result.id) router.push("/book/" + result.id)
     })
   }
   return (
