@@ -166,3 +166,6 @@
     background: linear-gradient(#fffdf9 9%, #fff9efe6 24%, transparent 50%);
   }
 }
+@media print {
+ body:has(#main article) > :not(main), #main button {display:none!important}
+}

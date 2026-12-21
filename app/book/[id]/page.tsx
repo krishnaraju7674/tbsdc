@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -44,6 +45,7 @@ export default async function Status({ params }: { params: Promise<{ id: string 
         </p>
         <h2>{rupees(s.details!.price.total)}</h2>
         <p className="text-xs break-all">Reference {id}</p>
+        <Link className="link" href="/account">My trips and invoices</Link>
         {status === "hold" && (
           <Pay
             order={s.orderId!}
