@@ -1,6 +1,6 @@
 import { site, directions } from "@/config/site"
 import { contacts, origin } from "@/lib/env"
-import { dayRate, type Car } from "@/lib/fleet"
+import { specifications, dayRate, type Car } from "@/lib/fleet"
 
 export function Structured({ data }: { data: Record<string, unknown> }) {
   return (
@@ -61,9 +61,8 @@ export function ProductSchema({ car }: { car: Car }) {
       data={{
         "@type": "Product",
         name: car.name,
-        description:
-          car.category + " · " + car.seats + " seats · " + car.fuel + " · " + car.transmission,
-        color: car.colour,
+        description: [car.category, specifications(car)].filter(Boolean).join(" · "),
+        color: car.colour ?? undefined,
         image: car.images.map((img) => new URL(img, origin).href),
         offers:
           rate && !car.sample

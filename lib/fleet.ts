@@ -51,7 +51,16 @@ export const carForm = z
       (v.weekday !== null && v.weekend !== null && v.weekendDays.length > 0),
     "Set both rates and select weekend days, or leave the weekend fields empty.",
   )
-export type Car = z.output<typeof carForm> & { id: string; images: string[]; sample: boolean }
+type Vehicle = z.output<typeof carForm>
+type Unconfirmed = "seats" | "fuel" | "transmission" | "colour"
+export type Car = Omit<Vehicle, Unconfirmed> & { [K in Unconfirmed]: Vehicle[K] | null } & {
+  id: string
+  images: string[]
+  sample: boolean
+}
+export function specifications(car: Car) {
+  return [car.seats && car.seats + " seats", car.transmission, car.fuel].filter(Boolean).join(" · ")
+}
 export const rupees = (paise: number) =>
   new Intl.NumberFormat("en-IN", {
     currency: site.currency,

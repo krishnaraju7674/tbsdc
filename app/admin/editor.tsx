@@ -43,7 +43,13 @@ export function Editor({ car, photos }: { car?: Car; photos: string[] }) {
           </label>
           <label className="label">
             Colour
-            <input className="field" name="colour" maxLength={30} required defaultValue={car?.colour} />
+            <input
+              className="field"
+              name="colour"
+              maxLength={30}
+              required
+              defaultValue={car?.colour ?? ""}
+            />
           </label>
           <label className="label">
             Seats
@@ -54,7 +60,7 @@ export function Editor({ car, photos }: { car?: Car; photos: string[] }) {
               min={2}
               max={20}
               required
-              defaultValue={car?.seats}
+              defaultValue={car?.seats ?? ""}
             />
           </label>
           {(
@@ -66,7 +72,10 @@ export function Editor({ car, photos }: { car?: Car; photos: string[] }) {
           ).map(([key, label, options]) => (
             <label className="label" key={key}>
               {label}
-              <select name={key} className="field" defaultValue={car?.[key]}>
+              <select name={key} className="field" required defaultValue={car?.[key] ?? ""}>
+                <option value="" disabled>
+                  Choose {label}
+                </option>
                 {options.map((v) => (
                   <option key={v}>{v}</option>
                 ))}

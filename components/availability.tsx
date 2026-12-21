@@ -24,7 +24,7 @@ export function Availability({
       <h2 className="text-2xl">Availability calendar</h2>
       <p className="text-sm my-2">
         {preview
-          ? "Preview only · sample inventory"
+          ? "Preview only · confirm availability with us"
           : "Highlighted days have blocked hours. Choose a day to see details."}
       </p>
       <div className="flex gap-5 flex-wrap items-center">

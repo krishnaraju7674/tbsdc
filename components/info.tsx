@@ -40,7 +40,7 @@ export function Footer() {
         </nav>
         {demo && (
           <div className="md:col-span-3 border-t border-white/20 text-gray-300 pt-4">
-            Preview · Sample fleet and illustrative photos. No reservations or payments are taken here.
+            Preview · No reservations or payments are taken here.
           </div>
         )}
       </div>

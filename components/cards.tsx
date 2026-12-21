@@ -5,20 +5,28 @@ import { Gallery } from "./gallery"
 import { type Car, dayRate, rupees, type Trip, tripLink } from "@/lib/fleet"
 
 export function Specs({ car }: { car: Car }) {
+  if (!car.fuel && !car.seats && !car.transmission)
+    return <p className="text-sm text-secondary">Ask us about vehicle specifications</p>
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-secondary font-medium [&>span]:flex [&>span]:items-center [&>span]:gap-1.5">
-      <span>
-        <Fuel size={16} />
-        {car.fuel}
-      </span>
-      <span>
-        <Users size={16} />
-        {car.seats} seats
-      </span>
-      <span>
-        <Settings2 size={16} />
-        {car.transmission}
-      </span>
+      {car.fuel && (
+        <span>
+          <Fuel size={16} />
+          {car.fuel}
+        </span>
+      )}
+      {car.seats && (
+        <span>
+          <Users size={16} />
+          {car.seats} seats
+        </span>
+      )}
+      {car.transmission && (
+        <span>
+          <Settings2 size={16} />
+          {car.transmission}
+        </span>
+      )}
     </div>
   )
 }
@@ -33,7 +41,11 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
       </p>
     )
   return (
-    <div className="grid-cars">
+    <div
+      className={
+        cars.length === 4 ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5" : "grid-cars"
+      }
+    >
       {cars.map((c) => {
         const href = tripLink("/cars/" + c.slug, trip),
           rate = dayRate(c, trip.start)
@@ -44,9 +56,7 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
           >
             <Gallery {...c} card />
             <div className="p-5 flex flex-col flex-1">
-              <h3 className="mb-2.5 text-[21px]">
-                {c.name}
-              </h3>
+              <h3 className="mb-2.5 text-[21px]">{c.name}</h3>
               <Specs car={c} />
               <div className="mt-auto pt-5">
                 <div className="pt-4 border-t flex items-center justify-between gap-2">

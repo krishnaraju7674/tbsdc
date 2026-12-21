@@ -35,7 +35,7 @@ export function FleetBrowser({ cars, initial, invalid }: Props) {
     invalid ? initial : (readFilters(Object.fromEntries(params)).data ?? initial),
   )
   const [showError, setShowError] = useState(invalid)
-  const seats = [...new Set(cars.map((c) => c.seats))].sort((a, b) => a - b)
+  const seats = [...new Set(cars.map((c) => c.seats).filter((v) => v !== null))].sort((a, b) => a - b)
   const { start, end, area, ...choices } = filters
   const results = matchingCars(cars, { ...filters, q: filters.q?.trim() })
 

@@ -1,6 +1,7 @@
 "use client"
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
+import { specifications } from "@/lib/fleet"
 import Image from "next/image"
 import Link from "next/link"
 import { ShieldCheck, MapPin, LockKeyhole } from "lucide-react"
@@ -258,17 +259,17 @@ export function Booking({
         )}
       </div>
       <aside className="panel lg:sticky lg:top-28 space-y-3">
-        <Image
-          src={car.images[0]}
-          alt={car.name}
-          width={440}
-          height={240}
-          className="max-h-44 w-full object-contain"
-        />
+        {car.images.length > 0 && (
+          <Image
+            src={car.images[0]}
+            alt={car.name}
+            width={440}
+            height={240}
+            className="max-h-44 w-full object-contain"
+          />
+        )}
         <h2 className="text-2xl">{car.name}</h2>
-        <p>
-          {car.seats} seats · {car.transmission} · {car.fuel}
-        </p>
+        <p>{specifications(car)}</p>
         {price ? (
           <>
             <div className="space-y-2 py-3 border-y">

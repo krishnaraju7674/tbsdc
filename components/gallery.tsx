@@ -18,6 +18,19 @@ export function Gallery({
 }) {
   const [index, change] = useState(0)
   const total = images.length
+  if (!total)
+    return (
+      <div
+        className={cn(
+          "photo relative flex flex-col items-center justify-center gap-2 text-secondary",
+          card ? "aspect-[1.78]" : "aspect-[1.42] rounded-2xl",
+        )}
+      >
+        <span className="absolute top-4 left-4 text-xs font-semibold">{category}</span>
+        <Camera size={32} />
+        <span>Photo coming soon</span>
+      </div>
+    )
   const image = (
     <Image
       src={images[index]}
@@ -30,8 +43,8 @@ export function Gallery({
       }
       loading={card ? "lazy" : "eager"}
       className={cn(
-        "object-contain transition-transform duration-300 group-hover/photo:scale-[1.035]",
-        sample && "mix-blend-multiply",
+        "transition-transform duration-300 group-hover/photo:scale-[1.035]",
+        sample ? "mix-blend-multiply object-contain" : card ? "object-cover" : "object-contain",
       )}
     />
   )

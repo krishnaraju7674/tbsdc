@@ -6,7 +6,7 @@ import { Gallery } from "@/components/gallery"
 import { Specs } from "@/components/cards"
 import { SearchBar } from "@/components/search"
 import { ContactButtons, EnquirySelection } from "@/components/header"
-import { contacts } from "@/lib/env"
+import { contacts, demo } from "@/lib/env"
 import { fleet } from "@/lib/inventory"
 import { available, calendar } from "@/lib/reservations"
 import { Availability } from "@/components/availability"
@@ -30,8 +30,6 @@ export async function generateMetadata({ params }: Props) {
     "Explore the " +
       c.name +
       ", a " +
-      c.seats +
-      "-seat " +
       c.category +
       " in " +
       branchFor(c.branch).area +
@@ -68,9 +66,7 @@ export default async function Details({ params, searchParams }: Props) {
           )}
         </div>
         <section>
-          <p className="kicker">
-            {c.colour} · {c.category}
-          </p>
+          <p className="kicker">{[c.colour, c.category].filter(Boolean).join(" · ")}</p>
           <h1 className="mb-4 text-4xl">{c.name}</h1>
           <a className="link" href={branch.map.url}>
             {branch.area} · Directions ↗
@@ -117,9 +113,7 @@ export default async function Details({ params, searchParams }: Props) {
               )}
               {free ? (
                 <Button asChild className="w-full mt-3">
-                  <Link href={"/book?" + paramsForBooking}>
-                    {c.sample ? "Preview booking" : "Book now"}
-                  </Link>
+                  <Link href={"/book?" + paramsForBooking}>{demo ? "Preview booking" : "Book now"}</Link>
                 </Button>
               ) : (
                 <p role="alert" className="text-red-700">
@@ -139,7 +133,7 @@ export default async function Details({ params, searchParams }: Props) {
           </p>
         )}
         <SearchBar initial={trip} key={JSON.stringify(trip)} compact path={"/cars/" + c.slug} />
-        <Availability today={localNow().slice(0, 10)} blocks={await calendar(c.id)} preview={c.sample} />
+        <Availability today={localNow().slice(0, 10)} blocks={await calendar(c.id)} preview={demo} />
         <p className="mt-3 text-sm">
           Applying dates updates the rate and WhatsApp enquiry. It does not reserve the car.
         </p>
