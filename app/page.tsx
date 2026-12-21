@@ -117,8 +117,8 @@ export default async function Home() {
               [CarFront, "Compare cars", "Find the seats, fuel and transmission that suit your trip."],
               [
                 MessageCircle,
-                "Confirm with our team",
-                "Share your car and dates to check availability, price and pickup details.",
+                "Book your trip",
+                "Check the total, verify your phone and driver details, then pay to confirm your booking.",
               ],
             ] as const
           ).map(([Icon, title, body]) => (

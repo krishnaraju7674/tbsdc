@@ -7,6 +7,10 @@ import { SearchBar } from "@/components/search"
 import { ContactButtons, EnquirySelection } from "@/components/header"
 import { contacts } from "@/lib/env"
 import { fleet } from "@/lib/inventory"
+import {available,calendar} from "@/lib/reservations"
+import {Availability} from "@/components/availability"
+import {Button} from "@/components/ui/button"
+import {localNow} from "@/lib/trip"
 import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
 import { site, pickup } from "@/config/site"
 import { pageMeta } from "@/lib/meta"
@@ -39,6 +43,8 @@ export default async function Details({ params, searchParams }: Props) {
   const result = tripSchema.safeParse(await searchParams)
   const trip = result.data ?? {}
   const rate = dayRate(c, trip.start)
+  const free=(await available([c],trip)).length>0
+  const paramsForBooking=new URLSearchParams({car:c.slug,...trip})
   const money = (value: number | null) => (value === null ? "Ask for a quote" : rupees(value))
   return (
     <div className="wrap pb-14 pt-5">
@@ -101,7 +107,7 @@ export default async function Details({ params, searchParams }: Props) {
                   Add your trip dates
                 </a>
               )}
-              <p>Ask our team to confirm the total and availability before pickup.</p>
+              {free?<Button asChild className="w-full mt-3"><Link href={"/book?"+paramsForBooking}>{c.sample?"Preview booking":"Book now"}</Link></Button>:<p role="alert" className="text-red-700">Unavailable for these dates. Choose another time.</p>}
             </div>
             <ContactButtons numbers={contacts} car={c.name} trip={trip} className="flex-wrap" />
           </div>
@@ -115,6 +121,7 @@ export default async function Details({ params, searchParams }: Props) {
           </p>
         )}
         <SearchBar initial={trip} key={JSON.stringify(trip)} compact path={"/cars/" + c.slug} />
+        <Availability today={localNow().slice(0,10)} blocks={await calendar(c.id)} preview={c.sample}/>
         <p className="mt-3 text-sm">
           Applying dates updates the rate and WhatsApp enquiry. It does not reserve the car.
         </p>

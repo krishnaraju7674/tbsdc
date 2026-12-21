@@ -79,7 +79,7 @@ export const faq = [
   ],
   [
     "How do I check a car for my dates?",
-    "Choose your pickup and return times, open a car and share the trip details with our team. Browsing cars or sending an enquiry does not reserve one.",
+    "Choose your pickup and return times to check availability. A payment hold lasts 10 minutes. Your booking is confirmed once payment is verified.",
   ],
   [
     "What’s included in a quote?",

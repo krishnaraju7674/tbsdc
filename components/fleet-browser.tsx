@@ -58,7 +58,7 @@ export function FleetBrowser({ cars, initial, invalid }: Props) {
       ) : (
         start && (
           <p className="mt-4 text-sm">
-            Times are in IST. Contact us to confirm availability.{" "}
+            Times are in IST. Availability is checked again before payment.{" "}
             <a className="link" href={filterUrl(choices)}>
               Clear dates
             </a>
