@@ -1,6 +1,7 @@
 // Public business details. Never place keys or database URLs here.
 export const site = {
   onlineBooking: false,
+  mainContact: "919392674485",
   name: "Tulja Bhavani Self Drive Cars",
   brand: "Tulja Bhavani",
   tagline: "Self Drive Cars",
@@ -15,7 +16,9 @@ export const site = {
       slug: "mahindra-thar",
       category: "SUV",
       colour: "Black",
-      daily: 2200,
+      daily: 3500,
+      halfDay: 2500,
+      seats: null,
       photos: ["thar", "thar-side", "thar-cabin", "thar-seats"],
     },
     {
@@ -23,7 +26,9 @@ export const site = {
       slug: "maruti-suzuki-baleno",
       category: "Hatchback",
       colour: "Blue",
-      daily: 1300,
+      daily: 2200,
+      halfDay: 1200,
+      seats: 5,
       photos: ["baleno", "baleno-front", "baleno-side", "baleno-cabin"],
     },
     {
@@ -31,7 +36,9 @@ export const site = {
       slug: "toyota-glanza",
       category: "Hatchback",
       colour: "White",
-      daily: 1300,
+      daily: 2200,
+      halfDay: 1200,
+      seats: 5,
       photos: ["glanza", "glanza-rear"],
     },
     {
@@ -39,7 +46,9 @@ export const site = {
       slug: "maruti-suzuki-swift",
       category: "Hatchback",
       colour: null,
-      daily: 1300,
+      daily: 2200,
+      halfDay: 1200,
+      seats: 5,
       photos: [],
     },
   ] as const,

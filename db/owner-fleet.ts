@@ -7,7 +7,7 @@ export const ownerFleet: Car[] = site.fleet.map((c, i) => ({
   slug: c.slug,
   category: c.category,
   colour: c.colour,
-  seats: null,
+  seats: c.seats,
   fuel: null,
   transmission: null,
   featured: true,

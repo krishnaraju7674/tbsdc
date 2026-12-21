@@ -2,7 +2,7 @@ import { Fuel, Users, Settings2, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { Button } from "./ui/button"
 import { Gallery } from "./gallery"
-import { type Car, dayRate, rupees, type Trip, tripLink } from "@/lib/fleet"
+import { type Car, halfDayRate, dayRate, rupees, type Trip, tripLink } from "@/lib/fleet"
 
 export function Specs({ car }: { car: Car }) {
   if (!car.fuel && !car.seats && !car.transmission)
@@ -48,6 +48,7 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
     >
       {cars.map((c) => {
         const href = tripLink("/cars/" + c.slug, trip),
+          half = halfDayRate(c),
           rate = dayRate(c, trip.start)
         return (
           <article
@@ -61,15 +62,28 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
               <div className="mt-auto pt-5">
                 <div className="pt-4 border-t flex items-center justify-between gap-2">
                   <div className="text-sm">
-                    <span className="text-xs block text-secondary">
-                      {c.sample ? "Sample car · " : ""}
-                      {trip.start ? "First 24 hours" : "Per 24 hours"}
-                    </span>
-                    <span className="font-bold text-base">
-                      {rate === null
-                        ? "Price on request"
-                        : (!trip.start && c.weekend !== null ? "From " : "") + rupees(rate)}
-                    </span>
+                    {half !== null && rate !== null ? (
+                      <div className="grid gap-1">
+                        <span>
+                          <strong>{rupees(half)}</strong> / 12 h
+                        </span>
+                        <span>
+                          <strong>{rupees(rate)}</strong> / 24 h
+                        </span>
+                      </div>
+                    ) : (
+                      <>
+                        <span className="text-xs block text-secondary">
+                          {c.sample ? "Sample car · " : ""}
+                          {trip.start ? "First 24 hours" : "Per 24 hours"}
+                        </span>
+                        <span className="font-bold text-base">
+                          {rate === null
+                            ? "Price on request"
+                            : (!trip.start && c.weekend !== null ? "From " : "") + rupees(rate)}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <Button asChild>
                     <Link href={href} prefetch={false} className="after:absolute after:inset-0">

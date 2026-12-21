@@ -12,7 +12,17 @@ import { available, calendar } from "@/lib/reservations"
 import { Availability } from "@/components/availability"
 import { Button } from "@/components/ui/button"
 import { localNow } from "@/lib/trip"
-import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
+import {
+  type Params,
+  slug,
+  halfDayRate,
+  dayRate,
+  rupees,
+  days,
+  dateLabel,
+  tripLink,
+  tripSchema,
+} from "@/lib/fleet"
 import { site, branchFor } from "@/config/site"
 import { pageMeta } from "@/lib/meta"
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Params> }
@@ -44,6 +54,7 @@ export default async function Details({ params, searchParams }: Props) {
   const branch = branchFor(c.branch)
   if (query.area && query.area !== branch.area) notFound()
   const trip = { ...result.data, area: branch.area }
+  const half = halfDayRate(c)
   const rate = dayRate(c, trip.start)
   const free = (await available([c], trip)).length > 0
   const paramsForBooking = new URLSearchParams({ car: c.slug, ...trip })
@@ -73,17 +84,35 @@ export default async function Details({ params, searchParams }: Props) {
           </a>
           <Specs car={c} />
           <div className="panel mt-6">
-            <p className="text-sm">{trip.start ? "First 24 hours" : "Rate per 24 hours"}</p>
-            <h2 className="my-1 text-3xl">
-              {rate === null
-                ? "Price on request"
-                : (!trip.start && c.weekend !== null ? "From " : "") + rupees(rate)}
-            </h2>
-            <dl className="mt-5 text-sm grid gap-3 [&>div]:flex [&>div]:justify-between [&_dd]:font-semibold [&>div]:gap-3">
-              <div>
-                <dt>{c.weekend === null ? "Daily rate" : "Weekdays"}</dt>
-                <dd>{money(c.weekday)}</dd>
+            {half !== null && rate !== null ? (
+              <div className="grid grid-cols-2 divide-x text-center">
+                {[
+                  [12, half],
+                  [24, rate],
+                ].map(([hours, price]) => (
+                  <div key={hours}>
+                    <p className="text-sm">{hours} hours</p>
+                    <h2 className="text-2xl my-1">{rupees(price)}</h2>
+                  </div>
+                ))}
               </div>
+            ) : (
+              <>
+                <p className="text-sm">{trip.start ? "First 24 hours" : "Rate per 24 hours"}</p>
+                <h2 className="my-1 text-3xl">
+                  {rate === null
+                    ? "Price on request"
+                    : (!trip.start && c.weekend !== null ? "From " : "") + rupees(rate)}
+                </h2>
+              </>
+            )}
+            <dl className="mt-5 text-sm grid gap-3 [&>div]:flex [&>div]:justify-between [&_dd]:font-semibold [&>div]:gap-3">
+              {half === null && (
+                <div>
+                  <dt>{c.weekend === null ? "Daily rate" : "Weekdays"}</dt>
+                  <dd>{money(c.weekday)}</dd>
+                </div>
+              )}
               {c.weekend !== null && (
                 <div>
                   <dt>{c.weekendDays.map((n) => days[n].slice(0, 3)).join(", ")}</dt>

@@ -4,8 +4,8 @@ import { z } from "zod"
 const digits = z.string().regex(/^[1-9]\d{7,14}$/)
 const contact = (v?: string) => (v ? digits.parse(v.replace(/^\+/, "")) : "")
 export const contacts = {
-  call: contact(process.env.CALL_NUMBER),
-  whatsapp: contact(process.env.WHATSAPP_NUMBER),
+  call: contact(process.env.CALL_NUMBER || site.mainContact),
+  whatsapp: contact(process.env.WHATSAPP_NUMBER || site.mainContact),
 }
 export const demo =
   process.env.DEMO_MODE === "true" ||

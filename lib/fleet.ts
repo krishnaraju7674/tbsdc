@@ -68,6 +68,10 @@ export const rupees = (paise: number) =>
     minimumFractionDigits: paise % 100 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(paise / 100)
+export function halfDayRate(car: Pick<Car, "slug" | "sample">) {
+  const entry = site.fleet.find((c) => c.slug === car.slug)
+  return entry && !car.sample && !site.onlineBooking ? entry.halfDay * 100 : null
+}
 export function dayRate(car: Pick<Car, "weekday" | "weekend" | "weekendDays">, date?: string) {
   if (car.weekday === null) return null
   if (car.weekend === null) return car.weekday
