@@ -45,12 +45,58 @@ test("home, photo gallery, date selection and car enquiry", async ({ page }) => 
   await page.getByRole("button", { name: "Close", exact: true }).click()
   expect(errors).toEqual([])
 })
-test("combines filters, clears search, handles an invalid trip", async ({ page }) => {
+test("changing car type immediately shows only that type", async ({ page }) => {
   await page.goto("/cars")
+  const cards = page.locator("article")
+  for (const [type, count] of [
+    ["Sedan", 2],
+    ["SUV", 4],
+    ["MUV", 1],
+    ["Hatchback", 2],
+  ] as const) {
+    await page.getByLabel("All types").selectOption(type)
+    await expect(cards).toHaveCount(count)
+    await expect(cards.filter({ has: page.getByText(type, { exact: true }) })).toHaveCount(count)
+    await expect(
+      page.getByRole("heading", { name: count === 1 ? "1 car" : count + " cars", exact: true }),
+    ).toBeVisible()
+  }
+  await page.getByLabel("All types").selectOption("")
+  await expect(cards).toHaveCount(9)
+  await page.getByLabel("All types").selectOption("Sedan")
+  await page.getByRole("link", { name: "View car", exact: true }).first().click()
+  await expect(page).toHaveURL(/cars\/maruti-suzuki-dzire/)
+  await page.goBack()
+  await expect(page.getByLabel("All types")).toHaveValue("Sedan")
+  await expect(page.locator("article h3")).toHaveText(["Maruti Suzuki Dzire", "Honda City"])
+})
+test("live filters combine, survive refresh and reset without losing trip dates", async ({ page }) => {
+  await page.goto("/cars?start=2099-04-10T10%3A00&end=2099-04-12T10%3A00")
   await page.getByLabel("All types").selectOption("SUV")
   await page.getByLabel("Transmission").selectOption("Manual")
-  await page.getByRole("button", { name: "Apply filters" }).click()
   await expect(page.locator("article")).toHaveCount(2)
+  await page.getByLabel("All seats").selectOption("5")
+  await expect(page.locator("article h3")).toHaveText(["Tata Punch"])
+  await page.getByLabel("All fuels").selectOption("Diesel")
+  await expect(page.getByText(/No cars match/)).toBeVisible()
+  await page.getByLabel("All seats").selectOption("")
+  await expect(page.locator("article h3")).toHaveText(["Mahindra Thar"])
+  await page.reload()
+  await expect(page.locator("article h3")).toHaveText(["Mahindra Thar"])
+  await page.getByRole("link", { name: "Reset filters" }).click()
+  await expect(page.getByLabel("All types")).toHaveValue("")
+  await expect(page.getByLabel("All fuels")).toHaveValue("")
+  await expect(page).toHaveURL(/start=2099-04-10.*end=2099-04-12/)
+  await page.getByLabel("Search by car name").fill("maruti")
+  await page.getByLabel("Sort order").selectOption("name")
+  await expect(page.locator("article h3")).toHaveText([
+    "Maruti Suzuki Baleno",
+    "Maruti Suzuki Dzire",
+    "Maruti Suzuki Ertiga",
+    "Maruti Suzuki Swift",
+  ])
+  await page.getByLabel("Maximum price per 24 hours").fill("1000")
+  await expect(page.getByText(/Only cars with a published rate/)).toBeVisible()
   await page.getByRole("link", { name: "Reset filters" }).click()
   await expect(page.locator("article")).toHaveCount(9)
   await page.goto("/cars?start=invalid")

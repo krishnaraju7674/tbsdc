@@ -14,7 +14,7 @@ npm run dev
 
 Skip the copy if you have an existing environment file. Open [the site](http://localhost:3000). With `DEMO_MODE=true`, no external accounts are needed. The demo has a read-only sample fleet, an unavailable admin sign-in, an empty sitemap and a noindex directive. Use a new port with `npm run dev -- --port 3020` if needed.
 
-The fleet supports date selection in India time, name search, category, seats, fuel, transmission, a maximum daily rate and sorting. Dates change the first 24-hour rate and the enquiry message. They do **not** check availability or reserve a car. There is no checkout in this phase.
+The fleet filters immediately by name, type, seats, fuel, transmission and maximum daily rate. Sorting and filters are saved in the URL. Resetting filters keeps the selected dates. Dates use India time and change the first 24-hour rate and the enquiry message. They do **not** check availability or reserve a car. There is no checkout in this phase.
 
 ## Settings
 
