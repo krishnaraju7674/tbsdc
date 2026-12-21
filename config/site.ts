@@ -6,6 +6,8 @@ export const site = {
   logo: "/mark.svg",
   hero: "/hyderabad.webp",
   heroMobile: "/hyderabad-mobile.webp",
+  heroMobileAvif: "/hyderabad-mobile.avif",
+  featuredCount: 3,
   colors: { primary: "#007654", hover: "#005f45", ink: "#111e29", tint: "#e7f7f1", whatsapp: "#087d45" },
   city: "Hyderabad",
   locality: "Nagaram",

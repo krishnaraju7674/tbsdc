@@ -40,14 +40,12 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
         return (
           <article
             key={c.id}
-            className="rounded-2xl overflow-hidden border border-black/[.09] transition-shadow hover:shadow-lg bg-white flex flex-col"
+            className="relative group rounded-2xl overflow-hidden border border-black/[.09] transition-shadow hover:shadow-lg bg-white flex flex-col"
           >
-            <Gallery {...c} href={href} />
+            <Gallery {...c} card />
             <div className="p-5 flex flex-col flex-1">
               <h3 className="mb-2.5 text-[21px]">
-                <Link href={href} prefetch={false} className="hover:text-primary">
-                  {c.name}
-                </Link>
+                {c.name}
               </h3>
               <Specs car={c} />
               <div className="mt-auto pt-5">
@@ -64,7 +62,7 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
                     </span>
                   </div>
                   <Button asChild>
-                    <Link href={href} prefetch={false}>
+                    <Link href={href} prefetch={false} className="after:absolute after:inset-0">
                       View car <ArrowRight size={16} />
                     </Link>
                   </Button>

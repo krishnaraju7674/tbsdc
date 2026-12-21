@@ -8,7 +8,7 @@ test("home, photo gallery, date selection and car enquiry", async ({ page }) => 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Hyderabad")
-  await expect(page.locator("article")).toHaveCount(6)
+  await expect(page.locator("article")).toHaveCount(3)
   await page.getByRole("button", { name: "Next photo of Maruti Suzuki Swift" }).click()
   await expect(page.locator("article").first().getByRole("img")).toHaveAttribute("alt", /2$/)
   await page.getByRole("button", { name: /Pickup date/ }).click()

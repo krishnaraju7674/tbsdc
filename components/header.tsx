@@ -33,6 +33,7 @@ export function ContactButtons({
   trip?: Trip
   className?: string
 }) {
+  const [notice, setNotice] = useState<"whatsapp" | "call" | null>(null)
   return (
     <div className={cn("flex gap-2.5 [&>*]:flex-1", className)}>
       {(["whatsapp", "call"] as const).map((kind) => {
@@ -65,31 +66,48 @@ export function ContactButtons({
             </a>
           )
         return (
-          <Dialog.Root key={kind}>
-            <Dialog.Trigger className={style}>{contents}</Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/40" />
-              <Dialog.Content className="panel fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm z-50">
-                <Dialog.Title className="text-xl">{wa ? "WhatsApp" : "Phone"} contact</Dialog.Title>
-                <Dialog.Description className="mt-3 text-sm">
-                  Our {wa ? "WhatsApp" : "phone"} number hasn’t been published yet. You can find us in{" "}
-                  {pickup}.
-                </Dialog.Description>
-                <a href={directions} target="_blank" rel="noreferrer" className="link mt-3">
-                  <MapPin size={17} />
-                  Open in Google Maps
-                </a>
-                <Dialog.Close
-                  className="absolute right-3 top-3 grid size-11 place-items-center"
-                  aria-label="Close"
-                >
-                  <X size={19} />
-                </Dialog.Close>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
+          <button
+            key={kind}
+            type="button"
+            className={style}
+            aria-haspopup="dialog"
+            onClick={() => setNotice(kind)}
+          >
+            {contents}
+          </button>
         )
       })}
+      {notice && (
+        <Dialog.Root
+          open
+          onOpenChange={(open) => {
+            if (!open) setNotice(null)
+          }}
+        >
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/40" />
+            <Dialog.Content className="panel fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm z-50">
+              <Dialog.Title className="text-xl">
+                {notice === "whatsapp" ? "WhatsApp" : "Phone"} contact
+              </Dialog.Title>
+              <Dialog.Description className="mt-3 text-sm">
+                Our {notice === "whatsapp" ? "WhatsApp" : "phone"} number hasn’t been published yet. You
+                can find us in {pickup}.
+              </Dialog.Description>
+              <a href={directions} target="_blank" rel="noreferrer" className="link mt-3">
+                <MapPin size={17} />
+                Open in Google Maps
+              </a>
+              <Dialog.Close
+                className="absolute right-3 top-3 grid size-11 place-items-center"
+                aria-label="Close"
+              >
+                <X size={19} />
+              </Dialog.Close>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
     </div>
   )
 }

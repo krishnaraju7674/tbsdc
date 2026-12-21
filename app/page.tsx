@@ -36,8 +36,8 @@ export default async function Home() {
         rel="preload"
         as="image"
         media="(max-width:767px)"
-        imageSrcSet={mobileBanner}
-        imageSizes="100vw"
+        type="image/avif"
+        href={site.heroMobileAvif}
         fetchPriority="high"
       />
       {promo && (
@@ -47,6 +47,7 @@ export default async function Home() {
       )}
       <section className="hero relative overflow-hidden">
         <picture>
+          <source type="image/avif" media="(max-width:767px)" srcSet={site.heroMobileAvif} />
           <source media="(max-width:767px)" srcSet={mobileBanner} sizes="100vw" />
           <Image
             src={site.hero}
@@ -89,7 +90,7 @@ export default async function Home() {
             View all cars <ArrowRight size={19} />
           </Link>
         </div>
-        <CardGrid cars={(featured.length ? featured : cars).slice(0, 6)} />
+        <CardGrid cars={(featured.length ? featured : cars).slice(0, site.featuredCount)} />
       </section>
       <div className="wrap bg-tint rounded-2xl px-6 py-6 flex items-center flex-wrap gap-4 md:gap-6">
         <BadgePercent size={36} className="text-primary" />

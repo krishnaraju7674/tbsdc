@@ -20,7 +20,7 @@ function sample(
     fuel,
     transmission,
     seats,
-    featured: n <= 6,
+    featured: n <= 3,
     published: false,
     sample: true,
     weekday: null,
