@@ -43,7 +43,7 @@ export function SearchBar({initial={},path="/cars",compact=false}:{initial?:Filt
  else{setEnd(chosen);setOpen(start?"":"start")}
  }}/></PopoverContent></Popover></div>
  })}
- <Button size="lg" className="col-span-2 md:col-span-1 md:ml-2 h-[52px] lg:h-[60px] px-3 md:text-sm lg:text-base"><Search size={21}/>{path==="/cars"?"Search cars":"Apply dates"}</Button>
+ <Button size="lg" className="col-span-2 md:col-span-1 md:ml-2 h-[52px] lg:h-[60px] px-2 md:text-[13px] lg:text-base whitespace-nowrap"><Search size={20}/>{path==="/cars"?"Search cars":"Apply dates"}</Button>
  </div>
  {error&&<p className="text-sm text-red-700 pt-2" role="alert">Choose both dates with a return after pickup.</p>}
  </form>

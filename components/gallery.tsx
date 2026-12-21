@@ -10,7 +10,7 @@ const total=images.length
 const image=<Image src={images[index]} alt={name+" – "+(sample?"illustration ":"photo ")+(index+1)} fill sizes={href?"(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 400px":"(max-width: 900px) 90vw, 650px"} loading={href?"lazy":"eager"} className={cn("object-contain transition-transform duration-300 group-hover/photo:scale-[1.035]",sample&&"mix-blend-multiply")}/>
 return <div className={cn("relative group/photo photo",href?"aspect-[1.78]":"aspect-[1.42] rounded-2xl overflow-hidden")}>
 <div className={cn("absolute",sample?"inset-x-[6%] top-[13%] bottom-[4%]":"inset-0")}>
-{href?<Link href={href} aria-label={"View "+name}>{image}</Link>:image}</div>
+{href?<Link href={href} className="relative block h-full w-full" aria-label={"View "+name}>{image}</Link>:image}</div>
 <span className="absolute top-3.5 left-4 rounded-md border border-black/5 bg-white/95 py-1 px-2.5 text-[12px] text-secondary font-semibold pointer-events-none">{category}</span>
 {total>1&&<>
 <button type="button" className="absolute right-1.5 top-1.5 min-h-11 px-2 text-secondary flex gap-1.5 items-center text-xs font-medium" aria-label={"Next photo of "+name} onClick={()=>change((index+1)%total)}><span className="flex items-center gap-1.5 rounded bg-white/90 px-2 py-1"><Camera size={15}/>{index+1}/{total}</span></button>

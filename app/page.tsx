@@ -15,12 +15,13 @@ const cars=await fleet()
 const featured=cars.filter(c=>c.featured)
 const promo=site.offers[0]
 return <>
+{promo&&<Link className="block bg-tint text-primary py-2 text-center font-bold text-sm" href="/offers">{promo.title} →</Link>}
 <section className="hero relative overflow-hidden">
-<Image src={site.hero} alt="" className="hero-image" fill preload quality={85} sizes="100vw"/>
+<Image src={site.hero} alt="" className="hero-image" fill preload quality={85} sizes="(max-width: 767px) 190vw, 100vw"/>
 <div className="hero-wash absolute inset-0"/>
 <div className="wrap relative h-full flex flex-col justify-start md:justify-center pt-6 md:pt-0 md:pb-11">
 <h1 className="hero-title">Self-drive cars<br/>in <em>{site.city}</em></h1>
-<div className="flex flex-wrap items-center gap-2 md:gap-4 text-xs sm:text-sm lg:text-[17px] font-medium mt-4 md:mt-6">
+<div className="flex flex-wrap items-center gap-2 lg:gap-4 text-xs sm:text-sm md:text-xs lg:text-[15px] xl:text-[17px] font-medium mt-4 md:mt-6">
 <span className="flex gap-1.5 items-center"><MapPin className="text-primary size-4 md:size-5"/>{pickup}</span>
 <span className="bg-foreground/25 w-px h-4"/>
 <span className="flex gap-1.5 items-center"><Clock3 className="text-primary size-4 md:size-5"/>{site.hours}</span>

@@ -36,8 +36,8 @@
  .grid-cars{@apply grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6}
  .hero{height:clamp(372px,32.8vw,620px);background:#fffbf6}
  .hero-image{object-fit:cover;object-position:center 58%}
- .hero-title{font-size:clamp(48px,5vw,78px);line-height:1.08;letter-spacing:-.055em}
- .hero-wash{background:linear-gradient(90deg,#fffcf7cc,#fffcf788 33%,transparent 53%)}
+ .hero-title{font-size:clamp(48px,5vw,78px);line-height:1.08;letter-spacing:-.047em;word-spacing:.04em}
+ .hero-wash{background:linear-gradient(90deg,#fffcf7cc,#fffcf7b8 35%,transparent 53%)}
  .search-panel{box-shadow:0 9px 32px #11252013,0 1px 5px #121e2710}
  .photo{background:linear-gradient(155deg,#f6f8fa,#eff2f5)}
  .hero-title em{font-style:normal;color:var(--brand)}
@@ -45,7 +45,9 @@
 }
 @media(max-width:1023px){
  .wrap{width:92%}
- .hero{height:322px}
+ .hero{height:clamp(278px,34vw,327px)}
+ .hero-image{object-position:76% 60%}
+ .hero-wash{background:linear-gradient(90deg,#fffcf7df,#fffcf7d9 36%,transparent 52%)}
  .hero-title{font-size:clamp(40px,5.6vw,54px)}
 }
 @media(max-width:767px){
