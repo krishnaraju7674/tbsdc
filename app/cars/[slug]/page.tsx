@@ -1,55 +1,126 @@
-import {notFound} from "next/navigation"
+import { notFound } from "next/navigation"
 import Link from "next/link"
-import {ChevronLeft} from "lucide-react"
-import {Gallery} from "@/components/gallery"
-import {Specs} from "@/components/cards"
-import {SearchBar} from "@/components/search"
-import {ContactButtons} from "@/components/header"
-import {contacts} from "@/lib/env"
-import {fleet} from "@/lib/inventory"
-import {type Params,slug,dayRate,rupees,days,dateLabel,tripLink,tripSchema} from "@/lib/fleet"
-import {site,pickup} from "@/config/site"
-import {pageMeta} from "@/lib/meta"
-type Props={params:Promise<{slug:string}>;searchParams:Promise<Params>}
-async function getCar(params:Props["params"]){
- const id=slug.safeParse((await params).slug)
- if(!id.success)notFound()
- const car=(await fleet()).find(c=>c.slug===id.data)
- if(!car)notFound()
- return car
+import { ChevronLeft } from "lucide-react"
+import { Gallery } from "@/components/gallery"
+import { Specs } from "@/components/cards"
+import { SearchBar } from "@/components/search"
+import { ContactButtons } from "@/components/header"
+import { contacts } from "@/lib/env"
+import { fleet } from "@/lib/inventory"
+import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
+import { site, pickup } from "@/config/site"
+import { pageMeta } from "@/lib/meta"
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Params> }
+async function getCar(params: Props["params"]) {
+  const id = slug.safeParse((await params).slug)
+  if (!id.success) notFound()
+  const car = (await fleet()).find((c) => c.slug === id.data)
+  if (!car) notFound()
+  return car
 }
-export async function generateMetadata({params}:Props){
-const c=await getCar(params)
-return pageMeta(c.name+" rental in "+site.city,"Explore the "+c.name+", a "+c.seats+"-seat "+c.category+" in "+pickup+". View specifications and enquire for your dates.","/cars/"+c.slug)
+export async function generateMetadata({ params }: Props) {
+  const c = await getCar(params)
+  return pageMeta(
+    c.name + " rental in " + site.city,
+    "Explore the " +
+      c.name +
+      ", a " +
+      c.seats +
+      "-seat " +
+      c.category +
+      " in " +
+      pickup +
+      ". View specifications and enquire for your dates.",
+    "/cars/" + c.slug,
+  )
 }
-export default async function Details({params,searchParams}:Props){
-const c=await getCar(params)
-const result=tripSchema.safeParse(await searchParams)
-const trip=result.data??{}
-const rate=dayRate(c,trip.start)
-const money=(value:number|null)=>value===null?"Ask for a quote":rupees(value)
-return <div className="wrap pb-14 pt-5">
-<Link className="link mb-3" href={tripLink("/cars",trip)}><ChevronLeft size={18}/>All cars</Link>
-<div className="grid lg:grid-cols-[1.3fr_1fr] gap-6 lg:gap-10 items-start">
-<div><Gallery {...c}/>{c.sample&&<p className="text-xs mt-3">Sample car · Illustrations and specifications are for preview only.</p>}</div>
-<section>
-<p className="kicker">{c.colour} · {c.category}</p><h1 className="mb-4 text-4xl">{c.name}</h1><Specs car={c}/>
-<div className="panel mt-6"><p className="text-sm">{trip.start?"First 24 hours":"Rate per 24 hours"}</p>
-<h2 className="my-1 text-3xl">{rate===null?"Price on request":(!trip.start && c.weekend!==null?"From ":"")+rupees(rate)}</h2>
-<dl className="mt-5 text-sm grid gap-3 [&>div]:flex [&>div]:justify-between [&_dd]:font-semibold [&>div]:gap-3">
-<div><dt>{c.weekend===null?"Daily rate":"Weekdays"}</dt><dd>{money(c.weekday)}</dd></div>
-{c.weekend!==null&&<div><dt>{c.weekendDays.map(n=>days[n].slice(0,3)).join(", ")}</dt><dd>{money(c.weekend)}</dd></div>}
-<div><dt>Security deposit</dt><dd>{c.deposit===null?"Please confirm":c.deposit===0?"Zero deposit":rupees(c.deposit)}</dd></div></dl>
-<div className="my-5 border-t pt-4 text-sm">
-{trip.start&&trip.end?<p>{dateLabel(trip.start)} – {dateLabel(trip.end)} IST</p>:<a href="#dates" className="link">Add your trip dates</a>}
-<p>Ask our team to confirm the total and availability before pickup.</p></div>
-<ContactButtons numbers={contacts} car={c.name} trip={trip} className="flex-wrap"/>
-</div>
-</section></div>
-<section id="dates" className="mt-10"><h2 className="mb-4">Your trip</h2>
-{!result.success&&<p role="alert" className="mb-4 text-red-700">These dates are invalid or have passed. Please select new times.</p>}
-<SearchBar initial={trip} key={JSON.stringify(trip)} compact path={"/cars/"+c.slug}/>
-<p className="mt-3 text-sm">Applying dates updates the rate and WhatsApp enquiry. It does not reserve the car.</p>
-<Link className="link" href="/pricing">Kilometre plans and optional extras →</Link></section>
-</div>
+export default async function Details({ params, searchParams }: Props) {
+  const c = await getCar(params)
+  const result = tripSchema.safeParse(await searchParams)
+  const trip = result.data ?? {}
+  const rate = dayRate(c, trip.start)
+  const money = (value: number | null) => (value === null ? "Ask for a quote" : rupees(value))
+  return (
+    <div className="wrap pb-14 pt-5">
+      <Link className="link mb-3" href={tripLink("/cars", trip)}>
+        <ChevronLeft size={18} />
+        All cars
+      </Link>
+      <div className="grid lg:grid-cols-[1.3fr_1fr] gap-6 lg:gap-10 items-start">
+        <div>
+          <Gallery {...c} />
+          {c.sample && (
+            <p className="text-xs mt-3">
+              Sample car · Illustrations and specifications are for preview only.
+            </p>
+          )}
+        </div>
+        <section>
+          <p className="kicker">
+            {c.colour} · {c.category}
+          </p>
+          <h1 className="mb-4 text-4xl">{c.name}</h1>
+          <Specs car={c} />
+          <div className="panel mt-6">
+            <p className="text-sm">{trip.start ? "First 24 hours" : "Rate per 24 hours"}</p>
+            <h2 className="my-1 text-3xl">
+              {rate === null
+                ? "Price on request"
+                : (!trip.start && c.weekend !== null ? "From " : "") + rupees(rate)}
+            </h2>
+            <dl className="mt-5 text-sm grid gap-3 [&>div]:flex [&>div]:justify-between [&_dd]:font-semibold [&>div]:gap-3">
+              <div>
+                <dt>{c.weekend === null ? "Daily rate" : "Weekdays"}</dt>
+                <dd>{money(c.weekday)}</dd>
+              </div>
+              {c.weekend !== null && (
+                <div>
+                  <dt>{c.weekendDays.map((n) => days[n].slice(0, 3)).join(", ")}</dt>
+                  <dd>{money(c.weekend)}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Security deposit</dt>
+                <dd>
+                  {c.deposit === null
+                    ? "Please confirm"
+                    : c.deposit === 0
+                      ? "Zero deposit"
+                      : rupees(c.deposit)}
+                </dd>
+              </div>
+            </dl>
+            <div className="my-5 border-t pt-4 text-sm">
+              {trip.start && trip.end ? (
+                <p>
+                  {dateLabel(trip.start)} – {dateLabel(trip.end)} IST
+                </p>
+              ) : (
+                <a href="#dates" className="link">
+                  Add your trip dates
+                </a>
+              )}
+              <p>Ask our team to confirm the total and availability before pickup.</p>
+            </div>
+            <ContactButtons numbers={contacts} car={c.name} trip={trip} className="flex-wrap" />
+          </div>
+        </section>
+      </div>
+      <section id="dates" className="mt-10">
+        <h2 className="mb-4">Your trip</h2>
+        {!result.success && (
+          <p role="alert" className="mb-4 text-red-700">
+            These dates are invalid or have passed. Please select new times.
+          </p>
+        )}
+        <SearchBar initial={trip} key={JSON.stringify(trip)} compact path={"/cars/" + c.slug} />
+        <p className="mt-3 text-sm">
+          Applying dates updates the rate and WhatsApp enquiry. It does not reserve the car.
+        </p>
+        <Link className="link" href="/pricing">
+          Kilometre plans and optional extras →
+        </Link>
+      </section>
+    </div>
+  )
 }

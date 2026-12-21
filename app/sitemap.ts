@@ -1,0 +1,16 @@
+import type { MetadataRoute } from "next"
+import { demo, origin } from "@/lib/env"
+import { navigation, site } from "@/config/site"
+import { fleet } from "@/lib/inventory"
+export const dynamic = "force-dynamic"
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (demo) return []
+  const paths = [
+    ...navigation.map(([, path]) => path),
+    ...Object.entries(site.policies)
+      .filter(([, p]) => p.body)
+      .map(([key]) => "/policies/" + key),
+    ...(await fleet()).map((c) => "/cars/" + c.slug),
+  ]
+  return paths.map((path) => ({ url: new URL(path, origin).href }))
+}
