@@ -22,6 +22,9 @@ export function Footer() {
               Cars in {b.city}
             </Link>
           ))}
+          <Link className="hover:underline" href="/attach-car">
+            Attach your car
+          </Link>
           {navigation.map(([label, url]) => (
             <Link className="hover:underline" key={url} href={url}>
               {label}

@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (demo) return []
   const paths = [
+    "/attach-car",
     ...branches.map((b) => "/cities/" + b.id),
     ...navigation.map(([, path]) => path).filter((path) => path !== "/account"),
     ...(await content("area")).map(pathOf),

@@ -69,6 +69,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Pa
     <div className="wrap page">
       <div className="flex gap-4 justify-between flex-wrap items-center">
         <h1 className="text-3xl">Fleet & rates</h1>
+        <Link className="link" href="/admin/owners">
+          Owner enquiries
+        </Link>
         <Link className="link" href="/admin/community">
           Content, requests and SMS
         </Link>

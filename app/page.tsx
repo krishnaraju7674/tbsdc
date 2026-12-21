@@ -135,6 +135,17 @@ export default async function Home() {
       <RentalSchema />
       <Questions items={faq} />
       <Areas />
+      <section className="wrap mt-12">
+        <div className="bg-tint rounded-2xl p-6 md:p-9 flex items-center justify-between gap-5 flex-wrap">
+          <div>
+            <p className="kicker mb-2">For car owners</p>
+            <h2>Have a car to share?</h2>
+          </div>
+          <Link className="link" href="/attach-car">
+            Attach your car <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
       <Reviews />
       <FAQ />
       <Location />

@@ -3,7 +3,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { otp } from "../book/actions"
 import { Button } from "@/components/ui/button"
-export function Login({ ready }: { ready: boolean }) {
+export function Login({ ready, owner = false }: { ready: boolean; owner?: boolean }) {
   const router = useRouter(),
     [phone, setPhone] = useState(""),
     [sent, setSent] = useState(false),
@@ -30,7 +30,7 @@ export function Login({ ready }: { ready: boolean }) {
     >
       <h2>Sign in by phone</h2>
       <label className="label">
-        Booking mobile number (+91)
+        {owner ? "Owner" : "Booking"} mobile number (+91)
         <input
           className="field"
           value={phone}
