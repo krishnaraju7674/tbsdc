@@ -41,7 +41,7 @@ export function Footer() {
 }
 export function FAQ() {
   return (
-    <section className="wrap py-12 sm:py-16">
+    <section className="wrap py-12 sm:py-16 defer-layout">
       <h2 className="mb-5">Frequently asked questions</h2>
       {faq.map(([q, a]) => (
         <details key={q} className="group border-b">

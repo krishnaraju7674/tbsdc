@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react"
 import { Gallery } from "@/components/gallery"
 import { Specs } from "@/components/cards"
 import { SearchBar } from "@/components/search"
-import { ContactButtons } from "@/components/header"
+import { ContactButtons, EnquirySelection } from "@/components/header"
 import { contacts } from "@/lib/env"
 import { fleet } from "@/lib/inventory"
 import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
@@ -42,6 +42,7 @@ export default async function Details({ params, searchParams }: Props) {
   const money = (value: number | null) => (value === null ? "Ask for a quote" : rupees(value))
   return (
     <div className="wrap pb-14 pt-5">
+      <EnquirySelection car={c.name} trip={trip} />
       <Link className="link mb-3" href={tripLink("/cars", trip)}>
         <ChevronLeft size={18} />
         All cars

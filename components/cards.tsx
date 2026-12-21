@@ -45,7 +45,7 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
             <Gallery {...c} href={href} />
             <div className="p-5 flex flex-col flex-1">
               <h3 className="mb-2.5 text-[21px]">
-                <Link href={href} className="hover:text-primary">
+                <Link href={href} prefetch={false} className="hover:text-primary">
                   {c.name}
                 </Link>
               </h3>
@@ -64,7 +64,7 @@ export function CardGrid({ cars, trip = {} }: { cars: Car[]; trip?: Trip }) {
                     </span>
                   </div>
                   <Button asChild>
-                    <Link href={href}>
+                    <Link href={href} prefetch={false}>
                       View car <ArrowRight size={16} />
                     </Link>
                   </Button>

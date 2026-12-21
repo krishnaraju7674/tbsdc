@@ -109,6 +109,12 @@
     font-weight: 850;
     letter-spacing: -0.045em;
   }
+  .defer-layout,
+  .grid-cars > article,
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 405px;
+  }
 }
 @media (max-width: 1023px) {
   .wrap {

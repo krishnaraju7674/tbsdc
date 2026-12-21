@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { site } from "@/config/site"
 import { demo, origin, contacts } from "@/lib/env"
-import { Header, MobileContacts } from "@/components/header"
+import { Header, MobileContacts, EnquiryProvider } from "@/components/header"
 import { Footer } from "@/components/info"
-import { Suspense } from "react"
 import "./globals.css"
 
 const manrope = localFont({
@@ -51,14 +50,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         >
           Skip to content
         </a>
-        <Suspense fallback={<div className="h-18" />}>
+        <EnquiryProvider>
           <Header numbers={contacts} />
-        </Suspense>
-        <main id="main">{children}</main>
-        <Footer />
-        <Suspense>
+          <main id="main">{children}</main>
+          <Footer />
           <MobileContacts numbers={contacts} />
-        </Suspense>
+        </EnquiryProvider>
       </body>
     </html>
   )

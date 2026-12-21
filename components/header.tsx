@@ -1,9 +1,9 @@
 "use client"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { Menu, X, Phone, MapPin } from "lucide-react"
-import { useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
 import { directions, navigation, site, pickup } from "@/config/site"
 import { enquiry, type Trip } from "@/lib/trip"
@@ -93,16 +93,31 @@ export function ContactButtons({
     </div>
   )
 }
+type Selection = { car?: string; trip?: Trip }
+const CurrentEnquiry = createContext<Selection>({})
+const SetEnquiry = createContext<(v: Selection) => void>(() => {})
+export function EnquiryProvider({ children }: { children: React.ReactNode }) {
+  const [selection, update] = useState<Selection>({})
+  return (
+    <SetEnquiry.Provider value={update}>
+      <CurrentEnquiry.Provider value={selection}>{children}</CurrentEnquiry.Provider>
+    </SetEnquiry.Provider>
+  )
+}
+// Share the server-validated dates and exact vehicle name with both sticky contact bars.
+export function EnquirySelection({ car, trip }: Selection) {
+  const update = useContext(SetEnquiry)
+  const start = trip?.start,
+    end = trip?.end
+  useEffect(() => {
+    update({ car, trip: { start, end } })
+    return () => update({})
+  }, [update, car, start, end])
+  return null
+}
 function ContextContacts({ numbers }: { numbers: Numbers }) {
-  const path = usePathname(),
-    query = useSearchParams()
-  const stamp = (v: string | null) =>
-    v && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v) && !isNaN(Date.parse(v + "Z")) ? v : undefined
-  const start = stamp(query.get("start")),
-    end = stamp(query.get("end"))
-  const trip = start && end && start < end ? { start, end } : {}
-  const car = path.startsWith("/cars/") ? path.split("/")[2]?.replaceAll("-", " ") : undefined
-  return <ContactButtons numbers={numbers} car={car} trip={trip} />
+  const selection = useContext(CurrentEnquiry)
+  return <ContactButtons numbers={numbers} {...selection} />
 }
 export function Header({ numbers }: { numbers: Numbers }) {
   const path = usePathname()

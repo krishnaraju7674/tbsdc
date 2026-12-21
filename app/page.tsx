@@ -28,8 +28,18 @@ export default async function Home() {
   const cars = await fleet()
   const featured = cars.filter((c) => c.featured)
   const promo = site.offers[0]
+  const mobileBanner = getImageProps({ alt: "", src: site.heroMobile, fill: true, sizes: "100vw" }).props
+    .srcSet
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width:767px)"
+        imageSrcSet={mobileBanner}
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
       {promo && (
         <Link className="block bg-tint text-primary py-2 text-center font-bold text-sm" href="/offers">
           {promo.title} →
@@ -37,13 +47,7 @@ export default async function Home() {
       )}
       <section className="hero relative overflow-hidden">
         <picture>
-          <source
-            media="(max-width:767px)"
-            srcSet={
-              getImageProps({ alt: "", src: site.heroMobile, fill: true, sizes: "100vw" }).props.srcSet
-            }
-            sizes="100vw"
-          />
+          <source media="(max-width:767px)" srcSet={mobileBanner} sizes="100vw" />
           <Image
             src={site.hero}
             alt=""
@@ -99,7 +103,7 @@ export default async function Home() {
           View offers <ArrowRight size={18} />
         </Link>
       </div>
-      <section className="wrap pt-14">
+      <section className="wrap pt-14 defer-layout">
         <h2>How it works</h2>
         <div className="grid md:grid-cols-3 gap-6 pt-7">
           {(

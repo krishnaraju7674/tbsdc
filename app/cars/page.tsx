@@ -2,6 +2,7 @@ import Link from "next/link"
 import { SlidersHorizontal } from "lucide-react"
 import { CardGrid } from "@/components/cards"
 import { SearchBar } from "@/components/search"
+import { EnquirySelection } from "@/components/header"
 import { Button } from "@/components/ui/button"
 import { site } from "@/config/site"
 import { fleet } from "@/lib/inventory"
@@ -21,6 +22,7 @@ export default async function Cars({ searchParams }: { searchParams: Promise<Par
   const seats = [...new Set(cars.map((c) => c.seats))].sort((a, b) => a - b)
   return (
     <div className="wrap page">
+      <EnquirySelection trip={f} />
       <h1 className="mb-6">Our cars</h1>
       <SearchBar initial={f} key={JSON.stringify(f)} compact />
       {!filters.success ? (

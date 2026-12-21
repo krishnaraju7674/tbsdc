@@ -45,7 +45,12 @@ export function Gallery({
     >
       <div className={cn("absolute", sample ? "inset-x-[6%] top-[13%] bottom-[4%]" : "inset-0")}>
         {href ? (
-          <Link href={href} className="relative block h-full w-full" aria-label={"View " + name}>
+          <Link
+            href={href}
+            prefetch={false}
+            className="relative block h-full w-full"
+            aria-label={"View " + name}
+          >
             {image}
           </Link>
         ) : (
