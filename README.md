@@ -1,0 +1,86 @@
+# Tulja Bhavani Self Drive Cars
+
+Phase 1 includes the public site, fleet and daily-rate administration. The homepage, fleet list and individual car pages run on Next.js App Router with TypeScript, Tailwind CSS and shadcn/ui components. Drizzle manages PostgreSQL on Supabase. Customer profiles are unnecessary for enquiries.
+
+## Run locally
+
+Use Node.js 24 and npm. Run these commands from the project root in PowerShell.
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Skip the copy if you have an existing environment file. Open [the site](http://localhost:3000). With `DEMO_MODE=true`, no external accounts are needed. The demo has a read-only sample fleet, an unavailable admin sign-in, an empty sitemap and a noindex directive. Use a new port with `npm run dev -- --port 3020` if needed.
+
+The fleet supports date selection in India time, name search, category, seats, fuel, transmission, a maximum daily rate and sorting. Dates change the first 24-hour rate and the enquiry message. They do **not** check availability or reserve a car. There is no checkout in this phase.
+
+## Settings
+
+Keep `.env.local` out of Git. Never paste a database connection string, admin password or server key into a client component or `NEXT_PUBLIC_*` variable.
+
+| Variable | Value |
+| --- | --- |
+| `DEMO_MODE` | Set to `true` for the sample fleet. Use `false` for database inventory and the admin area. |
+| `SITE_URL` | Absolute canonical origin of the website, including HTTPS on Vercel. |
+| `CALL_NUMBER` | Verified international number with country code and digits only. Blank opens a directions notice. |
+| `WHATSAPP_NUMBER` | Verified WhatsApp number in the same format. Blank opens a directions notice. |
+| `DATABASE_URL` | Server-only Supabase Postgres URL with a role allowed to read and manage the fleet. Use a pooler URL for Vercel and a direct or session connection for migrations. |
+| `SUPABASE_URL` | Project URL without a trailing slash. Required at build time for the public image allowlist. |
+| `SUPABASE_PUBLISHABLE_KEY` | Project publishable key for Auth and Storage. No service-role key is required. |
+| `ADMIN_USER_IDS` | Comma-separated, trusted Supabase Auth user UUIDs. Keep the list in sync with the Storage policy. |
+
+[config/site.ts](config/site.ts) holds the business identity, address, hours, map lookup, palette, logo, banner images, kilometre enquiry options, navigation, FAQ, policies and offers. Change the SVG or its path when replacing the temporary logo. The published fleet and rates live in Postgres so staff can update them without a redeploy. Restart the server after changing environment settings and rebuild after changing static content.
+
+## Supabase setup
+
+1. Create a Supabase project. Put its settings in `.env.local` and set `DEMO_MODE=false`. Use a protected database connection. The runtime client uses two connections per instance with prepared statements disabled.
+2. Run `npm run db:migrate` against the intended project. The checked-in migration creates `cars` with row-level security and no general client access. Use `npm run db:generate` after changes to [the schema](db/schema.ts) and review generated SQL before applying it.
+3. Enable email and password sign-in. Provision the staff user in Supabase Auth. Put that user's UUID in `ADMIN_USER_IDS`. There is no public registration page and no default login. The server verifies the user and allowlist on every admin read and write.
+4. In the Supabase SQL editor, run [db/storage.sql](db/storage.sql) once. First replace `array[]::uuid[]` with a list in the form `array['actual-staff-uuid']::uuid[]` using the same trusted UUIDs. For later staff changes, update the existing insert policy as well as the environment. Verify the `car-photos` bucket is public and no other policies grant untrusted write access.
+5. Optionally run `npm run db:seed` to create nine **unpublished** drafts. Conflicting IDs or slugs are skipped. Local demo mode reads the same data from [db/samples.ts](db/samples.ts) without writing to the database.
+6. Restart and visit [admin](http://localhost:3000/admin). Add a vehicle or edit a draft. Give each physical car a unique URL slug that includes its model. Check the specs, remove sample illustrations, upload a real photo and select Published. Select Featured to include it on the homepage. Each save accepts one JPEG, PNG or WebP up to 4 MB and 24 megapixels. The server decodes, resizes and converts it to WebP. Up to ten images are supported.
+7. Enter prices in rupees. Amounts are stored in integer paise. The standard rate alone applies every day. To use a weekend rate set both rates and choose the days. Leave prices empty to show “Price on request”. A blank deposit means unconfirmed. A zero deposit is an explicit policy choice. Vehicles without rates are excluded from budget searches.
+
+**Only upload public car photographs.** Removing a picture or car removes the database reference. Review detached public objects in Storage and remove them separately if needed, including any left by a failed save. Never upload customer documents here.
+
+## Verification
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm start
+```
+
+In another terminal, run the browser suite against a local demo build with Google Chrome installed.
+
+```powershell
+$env:BASE_URL = "http://localhost:3000"
+npm run test:e2e
+```
+
+Alternatively, install Playwright Chromium and set `CHROME_CHANNEL=chromium`. The browser tests use desktop and mobile viewports. They cover the gallery, calendar, selected dates, filters, directions fallback, metadata, public routes and admin guard. Vitest runs price and validation checks plus a real SQL migration and database checks in an isolated PGlite instance. Numeric prices in tests are synthetic fixtures.
+
+Before release, test with a separate staging project. Confirm access is denied to an unlisted user. Create a draft, publish with a real photo, update the rates and days, verify the live listing, then unpublish the test record. Verify the WhatsApp recipient and message, phone dialler and map pin on a phone. Check the production homepage and fleet in mobile Lighthouse, targeting 90 or better for performance, accessibility and SEO, with LCP below 2.5 seconds. The demo deliberately fails the crawlability check.
+
+## Vercel
+
+1. Import the Git repository as a Next.js project, select Node.js 24 and use the default project root. Install with `npm ci` and build with `npm run build`.
+2. Use separate environment settings per deployment. Preview can use `DEMO_MODE=true`. For production, apply the migration and Storage policy to the live project, set `DEMO_MODE=false`, add the remaining settings above, and set the final domain in `SITE_URL`.
+3. Deploy, then check the canonical URLs, sharing image, /robots.txt, /sitemap.xml, photos, contact actions and admin login. Only published real cars and completed policies belong in the live sitemap. Check metrics again on the actual domain.
+
+## Replace or confirm before launch
+
+- The supplied name, Nagaram address and 24-hour opening are configured. The map uses the area address. Set `mapQuery` to the confirmed pickup pin.
+- Provide both contact numbers. No number from the reference business has been used.
+- Replace the sample branding, illustrated banner, fleet names, specs, colours and photos. The generated WebP files are in [public](public) and [public/fleet](public/fleet). See [artwork prompts and provenance](docs/artwork.md).
+- Enter verified rates, applicable weekend days and deposits. Confirm plan availability, included distance, extra hours and kilometres, grace periods, late fees, damage cover, delivery and zero-deposit terms. These are enquiry topics only.
+- Supply current offers and the approved cancellation and refund, terms, privacy and document policies. Empty policy pages are marked pending and excluded from indexing. Check the FAQ wording.
+- Provide genuine customer reviews for the review phase. No reviews, ratings, app downloads, branch locations, offers or marketing claims have been imported from the reference.
+
+## Scope after approval
+
+Phase 2 will add live availability, cleaning buffers, an exclusion constraint across holds, bookings and service blocks, overlap and concurrency tests, complete trip pricing, OTP, private documents, verified payment webhooks, coupons and calendar operations. Phase 3 covers area pages, blog, structured data, reviews, notifications and accounts. Phase 4 covers owner leads and additional cities.

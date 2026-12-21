@@ -1,6 +1,6 @@
 # Sample artwork
 
-Generated with the built-in imagegen tool. These are illustrative images, not photographs of business inventory. The panorama is saved in `public/hyderabad.webp`. The two catalogue sheets are split by cell and packaged as WebP files in `public/fleet/` (front and side views).
+Generated with the built-in imagegen tool. The sample illustrations need to be replaced with fleet photographs. The panorama is saved in `public/hyderabad.webp` with a narrow crop in `public/hyderabad-mobile.webp`. The two catalogue sheets are split by cell and packaged as WebP files in `public/fleet/` (front and side views).
 
 ## Hero prompt
 
