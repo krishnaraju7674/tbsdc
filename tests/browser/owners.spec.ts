@@ -15,7 +15,7 @@ test("configured pickup city links to the correct fleet and map", async ({ page 
     "href",
     "https://maps.app.goo.gl/BoCK3QciaytNa83g8",
   )
-  await expect(page.locator("article")).toHaveCount(9)
+  await expect(page.locator("article")).toHaveCount(4)
   await page.getByRole("button", { name: "Search cars" }).click()
   await expect(page).toHaveURL(/area=Nagaram/)
   expect((await page.request.get("/cities/unconfigured")).status()).toBe(404)
