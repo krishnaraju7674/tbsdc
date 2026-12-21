@@ -1,7 +1,7 @@
 import { FleetBrowser } from "@/components/fleet-browser"
 import { site } from "@/config/site"
 import { fleet } from "@/lib/inventory"
-import {available} from "@/lib/reservations"
+import { available } from "@/lib/reservations"
 import { type Params, readFilters } from "@/lib/fleet"
 import { pageMeta } from "@/lib/meta"
 
@@ -17,7 +17,7 @@ export default async function Cars({ searchParams }: { searchParams: Promise<Par
   return (
     <FleetBrowser
       key={JSON.stringify(initial)}
-      cars={await available(await fleet(),initial)}
+      cars={await available(await fleet(), initial)}
       initial={initial}
       invalid={!filters.success}
     />
