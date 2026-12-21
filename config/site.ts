@@ -52,6 +52,21 @@ export const site = {
 }
 
 export const pickup = [site.locality, site.district].join(", ")
+export type Branch = {
+  id: string
+  city: string
+  area: string
+  map: { latitude: number; longitude: number; url: string }
+}
+export const branches: readonly Branch[] = [
+  { id: "hyderabad", city: site.city, area: pickup, map: site.pickupMap },
+]
+export const primary = branches[0]
+export function branchFor(id: string) {
+  const branch = branches.find((b) => b.id === id)
+  if (!branch) throw Error("Unknown pickup branch")
+  return branch
+}
 export const address = [pickup, site.state + " " + site.postcode, site.country].join(", ")
 export const directions = site.pickupMap.url
 const pin = [site.pickupMap.latitude, site.pickupMap.longitude].join(",")

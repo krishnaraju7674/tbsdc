@@ -33,7 +33,7 @@ export function enquiry(car: string | undefined, trip: Trip) {
     "! I'd like to enquire about " +
     (car || "a self-drive car") +
     " from " +
-    pickup +
+    (trip.area ?? pickup) +
     (trip.start && trip.end
       ? " from " + dateLabel(trip.start) + " to " + dateLabel(trip.end) + " IST"
       : "") +

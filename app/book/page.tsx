@@ -1,8 +1,9 @@
+import { branchFor } from "@/config/site"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { fleet } from "@/lib/inventory"
 import { config } from "@/lib/reservations"
-import { type Params, tripSchema, slug } from "@/lib/fleet"
+import { type Params, tripSchema, slug, tripLink } from "@/lib/fleet"
 import { ready } from "@/lib/payments"
 import { EnquirySelection, ContactButtons } from "@/components/header"
 import { contacts } from "@/lib/env"
@@ -25,12 +26,14 @@ export default async function Book({ searchParams }: { searchParams: Promise<Par
     )
   const car = (await fleet()).find((c) => c.slug === slug.safeParse(raw.car).data)
   if (!car) notFound()
-  const trip = tripSchema.safeParse(raw).data ?? {}
+  const area = branchFor(car.branch).area
+  if (raw.area && raw.area !== area) notFound()
+  const trip = { ...tripSchema.safeParse(raw).data, area }
   const r = await config()
   return (
     <section className="wrap page">
       <EnquirySelection trip={trip} car={car.name} />
-      <Link className="link" href={"/cars/" + car.slug}>
+      <Link className="link" href={tripLink("/cars/" + car.slug, trip)}>
         ← {car.name}
       </Link>
       <h1 className="mb-6">Book your trip</h1>

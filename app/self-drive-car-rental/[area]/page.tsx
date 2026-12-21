@@ -4,7 +4,7 @@ import { content, pathOf } from "@/lib/content"
 import { pageMeta } from "@/lib/meta"
 import { ArticleText, Areas } from "@/components/guides"
 import { Questions } from "@/components/structured"
-import { pickup, directions } from "@/config/site"
+import { pickup, directions, primary } from "@/config/site"
 import { CardGrid } from "@/components/cards"
 import { SearchBar } from "@/components/search"
 import { fleet } from "@/lib/inventory"
@@ -57,7 +57,7 @@ export default async function Area(props: Props) {
             All cars →
           </Link>
         </div>
-        <CardGrid cars={cars.slice(0, 3)} />
+        <CardGrid cars={cars.filter((c) => c.branch === primary.id).slice(0, 3)} />
         {p.question && p.answer && (
           <section className="mt-10">
             <Questions items={[[p.question, p.answer]]} />

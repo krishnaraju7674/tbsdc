@@ -25,7 +25,7 @@ export default async function Invoice({ params }: { params: Promise<{ id: string
   return (
     <article className="wrap page space-y-5 break-words">
       <p className="kicker">
-        {site.name} · {site.locality}
+        {site.name} · {s.details?.area ?? site.locality}
       </p>
       <h1>Booking invoice</h1>
       <p>

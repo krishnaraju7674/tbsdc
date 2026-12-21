@@ -1,7 +1,7 @@
 import { AreaMap } from "./map"
 import Link from "next/link"
 import { Plus, ArrowUpRight, MapPin, Clock3 } from "lucide-react"
-import { site, faq, navigation, address, directions } from "@/config/site"
+import { site, branches, faq, navigation, address, directions } from "@/config/site"
 import { demo } from "@/lib/env"
 
 export function Footer() {
@@ -17,6 +17,11 @@ export function Footer() {
           </div>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 md:flex-col items-start">
+          {branches.map((b) => (
+            <Link className="hover:underline" key={b.id} href={"/cities/" + b.id}>
+              Cars in {b.city}
+            </Link>
+          ))}
           {navigation.map(([label, url]) => (
             <Link className="hover:underline" key={url} href={url}>
               {label}

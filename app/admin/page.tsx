@@ -69,7 +69,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Pa
     <div className="wrap page">
       <div className="flex gap-4 justify-between flex-wrap items-center">
         <h1 className="text-3xl">Fleet & rates</h1>
-        <Link className="link" href="/admin/community">Content, requests and SMS</Link>
+        <Link className="link" href="/admin/community">
+          Content, requests and SMS
+        </Link>
         <Link className="link" href="/admin/rentals">
           Bookings & calendar →
         </Link>
@@ -91,7 +93,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Pa
           {list.map((c) => (
             <div className="flex items-center justify-between gap-4 py-4 border-t" key={c.id}>
               <div>
-                <h2 className="text-lg">{c.name}</h2>
+                <h2 className="text-lg">
+                  {c.name} · {c.branch}
+                </h2>
                 <p className="text-sm">
                   {c.sample ? "Sample draft" : c.published ? "Published" : "Draft"} ·{" "}
                   {c.weekday ? rupees(c.weekday) + " / 24 h" : "No rate"}{" "}

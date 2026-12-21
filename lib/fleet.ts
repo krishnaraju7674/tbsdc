@@ -1,7 +1,7 @@
 import { validTrip, type Trip } from "./trip"
 export { type Trip, localNow, enquiry, dateLabel } from "./trip"
 import { z } from "zod"
-import { site, pickup } from "../config/site"
+import { site, pickup, branches } from "../config/site"
 
 export const categories = ["Hatchback", "SUV", "Sedan", "MUV"] as const
 export const fuels = ["Petrol", "Diesel", "CNG", "Electric", "Hybrid"] as const
@@ -29,6 +29,7 @@ export const carForm = z
   .object({
     name: z.string().trim().min(2).max(70),
     slug,
+    branch: z.string().refine((id) => branches.some((b) => b.id === id)),
     category: z.enum(categories),
     fuel: z.enum(fuels),
     transmission: z.enum(gears),
@@ -72,7 +73,14 @@ const time = z
   .string()
   .regex(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/)
   .pipe(z.iso.datetime({ local: true, precision: -1 }))
-const tripFields = { area: z.literal(pickup).optional(), start: time.optional(), end: time.optional() }
+const tripFields = {
+  area: z
+    .string()
+    .refine((area) => branches.some((b) => b.area === area))
+    .optional(),
+  start: time.optional(),
+  end: time.optional(),
+}
 export const tripSchema = z
   .object(tripFields)
   .refine(validTrip, "Select a future pickup and a later return.")
@@ -101,6 +109,7 @@ export function matchingCars(cars: Car[], f: Filters) {
   const filtered = cars.filter((c) => {
     const price = dayRate(c, f.start)
     return (
+      branches.some((b) => b.id === c.branch && b.area === (f.area ?? pickup)) &&
       (!f.q || c.name.toLowerCase().includes(f.q.toLowerCase())) &&
       (!f.category || c.category === f.category) &&
       (!f.fuel || c.fuel === f.fuel) &&
@@ -119,6 +128,11 @@ export function matchingCars(cars: Car[], f: Filters) {
   })
 }
 export function tripLink(path: string, trip: Trip) {
-  if (!trip.start || !trip.end) return path
-  return path + "?" + new URLSearchParams({ start: trip.start, end: trip.end, area: pickup })
+  if (!trip.start || !trip.end)
+    return trip.area && trip.area !== pickup
+      ? path + "?" + new URLSearchParams({ area: trip.area })
+      : path
+  return (
+    path + "?" + new URLSearchParams({ start: trip.start, end: trip.end, area: trip.area ?? pickup })
+  )
 }

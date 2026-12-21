@@ -1,4 +1,5 @@
 "use client"
+import { branches } from "@/config/site"
 import Link from "next/link"
 import Image from "next/image"
 import { useActionState } from "react"
@@ -13,6 +14,17 @@ export function Editor({ car, photos }: { car?: Car; photos: string[] }) {
       <form action={action} className="panel space-y-5">
         <h2 className="text-2xl">{car ? "Edit " + car.name : "Add a car"}</h2>
         <input type="hidden" name="id" value={car?.id ?? "new"} />
+        <label className="label">
+          Pickup branch
+          <select className="field" name="branch" defaultValue={car?.branch} disabled={!!car}>
+            {branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.city} · {b.area}
+              </option>
+            ))}
+          </select>
+        </label>
+        {car && <input type="hidden" name="branch" value={car.branch} />}
         <div className="grid sm:grid-cols-2 gap-4">
           <label className="label">
             Name

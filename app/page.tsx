@@ -9,7 +9,7 @@ import {
   CarFront,
   MessageCircle,
 } from "lucide-react"
-import { pickup, site, faq } from "@/config/site"
+import { pickup, site, faq, primary } from "@/config/site"
 import { Areas, Reviews } from "@/components/guides"
 import { RentalSchema, Questions } from "@/components/structured"
 import { fleet } from "@/lib/inventory"
@@ -27,7 +27,7 @@ export const metadata = pageMeta(
 )
 export const dynamic = "force-dynamic"
 export default async function Home() {
-  const cars = await fleet()
+  const cars = (await fleet()).filter((c) => c.branch === primary.id)
   const featured = cars.filter((c) => c.featured)
   const promo = site.offers[0]
   const mobileBanner = getImageProps({ alt: "", src: site.heroMobile, fill: true, sizes: "100vw" }).props

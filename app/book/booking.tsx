@@ -39,7 +39,7 @@ export function Booking({
   const [pending, run] = useTransition()
   const input = {
     car: car.slug,
-    trip: { start, end },
+    trip: { start, end, area: trip.area },
     options: { plan, damage, delivery: deliver, address, coupon },
   }
   function action(work: () => Promise<void>) {
@@ -80,7 +80,7 @@ export function Booking({
             <h2 className="text-2xl">1. Dates & plan</h2>
             <p className="flex items-center gap-2 text-sm">
               <MapPin size={17} />
-              {pickup} · IST
+              {trip.area ?? pickup} · IST
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
               {(["Pickup", "Return"] as const).map((label, i) => (

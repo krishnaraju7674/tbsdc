@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import {ProductSchema} from "@/components/structured"
+import { ProductSchema } from "@/components/structured"
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
 import { Gallery } from "@/components/gallery"
@@ -13,7 +13,7 @@ import { Availability } from "@/components/availability"
 import { Button } from "@/components/ui/button"
 import { localNow } from "@/lib/trip"
 import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
-import { site, pickup } from "@/config/site"
+import { branchFor } from "@/config/site"
 import { pageMeta } from "@/lib/meta"
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Params> }
 async function getCar(params: Props["params"]) {
@@ -26,7 +26,7 @@ async function getCar(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const c = await getCar(params)
   return pageMeta(
-    c.name + " rental in " + site.city,
+    c.name + " rental in " + branchFor(c.branch).city,
     "Explore the " +
       c.name +
       ", a " +
@@ -34,15 +34,18 @@ export async function generateMetadata({ params }: Props) {
       "-seat " +
       c.category +
       " in " +
-      pickup +
+      branchFor(c.branch).area +
       ". View specifications and enquire for your dates.",
     "/cars/" + c.slug,
   )
 }
 export default async function Details({ params, searchParams }: Props) {
   const c = await getCar(params)
-  const result = tripSchema.safeParse(await searchParams)
-  const trip = result.data ?? {}
+  const query = await searchParams
+  const result = tripSchema.safeParse(query)
+  const branch = branchFor(c.branch)
+  if (query.area && query.area !== branch.area) notFound()
+  const trip = { ...result.data, area: branch.area }
   const rate = dayRate(c, trip.start)
   const free = (await available([c], trip)).length > 0
   const paramsForBooking = new URLSearchParams({ car: c.slug, ...trip })
@@ -50,7 +53,7 @@ export default async function Details({ params, searchParams }: Props) {
   return (
     <div className="wrap pb-14 pt-5">
       <EnquirySelection car={c.name} trip={trip} />
-      <ProductSchema car={c}/>
+      <ProductSchema car={c} />
       <Link className="link mb-3" href={tripLink("/cars", trip)}>
         <ChevronLeft size={18} />
         All cars
@@ -69,6 +72,9 @@ export default async function Details({ params, searchParams }: Props) {
             {c.colour} · {c.category}
           </p>
           <h1 className="mb-4 text-4xl">{c.name}</h1>
+          <a className="link" href={branch.map.url}>
+            {branch.area} · Directions ↗
+          </a>
           <Specs car={c} />
           <div className="panel mt-6">
             <p className="text-sm">{trip.start ? "First 24 hours" : "Rate per 24 hours"}</p>

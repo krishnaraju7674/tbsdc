@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm"
-import { pgTable, uuid, text, integer, boolean, check } from "drizzle-orm/pg-core"
+import { pgTable, uuid, text, integer, boolean, check, timestamp } from "drizzle-orm/pg-core"
 import { categories, fuels, gears } from "../lib/fleet"
 
 // One row per physical car. Monetary amounts are integer paise. Null denotes an unpublished rate.
@@ -7,6 +7,7 @@ export const cars = pgTable(
   "cars",
   {
     id: uuid().defaultRandom().primaryKey(),
+    branch: text().notNull().default("hyderabad"),
     slug: text().unique().notNull(),
     name: text().notNull(),
     category: text({ enum: categories }).notNull(),
@@ -35,4 +36,19 @@ export const cars = pgTable(
       sql`(${t.weekend} is null and cardinality(${t.weekendDays})=0) or (${t.weekday} is not null and ${t.weekend} is not null and cardinality(${t.weekendDays}) between 1 and 6 and ${t.weekendDays} <@ array[0,1,2,3,4,5,6])`,
     ),
   ],
+).enableRLS()
+
+export const leads = pgTable(
+  "owner_leads",
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    name: text().notNull(),
+    phone: text().notNull(),
+    branch: text().notNull(),
+    model: text().notNull(),
+    year: integer().notNull(),
+    status: text().notNull().default("new"),
+    created: timestamp({ withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [check("owner_status", sql`${t.status} in ('new','contacted','closed')`)],
 ).enableRLS()

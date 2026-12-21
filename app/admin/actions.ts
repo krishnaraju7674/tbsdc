@@ -72,6 +72,8 @@ export async function saveCar(_old: string, form: FormData) {
   const existing =
     id.data === "new" ? null : (await db.select().from(cars).where(eq(cars.id, id.data)))[0]
   if (id.data !== "new" && !existing) return "This vehicle no longer exists."
+  if (existing && existing.branch !== input.data.branch)
+    return "Pickup branch cannot change on an existing vehicle."
   const remove = z.array(z.string().max(120)).max(10).safeParse(form.getAll("remove"))
   if (!remove.success) return "Check your photo selections."
   const images = (existing?.images ?? []).filter((k) => !remove.data.includes(k))

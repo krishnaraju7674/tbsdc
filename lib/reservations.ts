@@ -5,7 +5,7 @@ import { slots, settings, coupons } from "@/db/rental"
 import { demo } from "./env"
 import { instant, local, rules, quote, type Options } from "./rental"
 import type { Car, Trip } from "./fleet"
-import { site } from "@/config/site"
+import { branchFor } from "@/config/site"
 export async function config() {
   if (demo) return null
   const [row] = await database().select().from(settings).where(eq(settings.id, 1))
@@ -55,7 +55,7 @@ export async function calculate(car: Car, start: Date, end: Date, o: Options) {
     percent = row.percent
   }
   if (o.delivery) {
-    const origin = site.pickupMap
+    const origin = branchFor(car.branch).map
     const url = new URL("https://maps.googleapis.com/maps/api/distancematrix/json")
     url.search = new URLSearchParams({
       origins: origin.latitude + "," + origin.longitude,
@@ -69,7 +69,13 @@ export async function calculate(car: Car, start: Date, end: Date, o: Options) {
   }
   const until = new Date(+end + r.buffer * 60000)
   if ((await busy(start, until, car.id)).length) throw Error("Dates unavailable")
-  return { rules: r, options: o, distance, price: quote(car, r, start, end, o, percent, distance) }
+  return {
+    area: branchFor(car.branch).area,
+    rules: r,
+    options: o,
+    distance,
+    price: quote(car, r, start, end, o, percent, distance),
+  }
 }
 export async function calendar(id: string) {
   const rows = await busy(new Date(), new Date("9999-12-31"), id)

@@ -125,12 +125,13 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
 // Share the server-validated dates and exact vehicle name with both sticky contact bars.
 export function EnquirySelection({ car, trip }: Selection) {
   const update = useContext(SetEnquiry)
-  const start = trip?.start,
+  const area = trip?.area,
+    start = trip?.start,
     end = trip?.end
   useEffect(() => {
-    update({ car, trip: { start, end } })
+    update({ car, trip: { start, end, area } })
     return () => update({})
-  }, [update, car, start, end])
+  }, [update, car, start, end, area])
   return null
 }
 function ContextContacts({ numbers }: { numbers: Numbers }) {

@@ -1,8 +1,9 @@
 "use server"
+import { branchFor } from "@/config/site"
 import { z } from "zod"
 import { and, eq, sql } from "drizzle-orm"
 import { authClient } from "@/lib/admin"
-import {customerReady} from "@/lib/env"
+import { customerReady } from "@/lib/env"
 import { database } from "@/db/connection"
 import { slots } from "@/db/rental"
 import { options, instant } from "@/lib/rental"
@@ -38,7 +39,8 @@ export async function checkout(input: unknown, form?: FormData) {
   if (!data.success || !data.data.trip.start || !data.data.trip.end)
     return { error: "Choose valid future dates and check your options." }
   const car = (await fleet()).find((c) => c.slug === data.data.car)
-  if (!car || car.sample) return { error: "Online booking is unavailable for this car." }
+  if (!car || car.sample || branchFor(car.branch).area !== data.data.trip.area)
+    return { error: "Online booking is unavailable for this car." }
   const start = instant(data.data.trip.start),
     end = instant(data.data.trip.end)
   let details
@@ -65,21 +67,19 @@ export async function checkout(input: unknown, form?: FormData) {
   const db = database()
   await expire()
   try {
-    await db
-      .insert(slots)
-      .values({
-        id,
-        car: car.id,
-        driver: name.data,
-        customer: user.id,
-        phone: user.phone,
-        details,
-        status: "hold",
-        start,
-        end,
-        until: new Date(+end + details.rules.buffer * 60000),
-        expires: sql`clock_timestamp()+interval '10 minutes'`,
-      })
+    await db.insert(slots).values({
+      id,
+      car: car.id,
+      driver: name.data,
+      customer: user.id,
+      phone: user.phone,
+      details,
+      status: "hold",
+      start,
+      end,
+      until: new Date(+end + details.rules.buffer * 60000),
+      expires: sql`clock_timestamp()+interval '10 minutes'`,
+    })
   } catch {
     return { error: "We couldn’t hold this car. Check dates again." }
   }

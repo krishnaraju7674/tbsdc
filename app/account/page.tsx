@@ -71,6 +71,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <article key={s.id} className="panel space-y-4">
             <p className="kicker">{status.replaceAll("_", " ")}</p>
             <h2>{name}</h2>
+            <p>{s.details?.area}</p>
             <p>
               {date(s.start)} – {date(s.end)} IST
             </p>

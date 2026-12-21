@@ -26,13 +26,15 @@ export default async function Status({ params }: { params: Promise<{ id: string 
     .where(and(eq(slots.id, id), eq(slots.customer, user.id)))
   if (!row?.s.details || !row.s.expires || !row.s.orderId) notFound()
   const { s, name } = row,
-    trip = { start: local(s.start), end: local(s.end) }
+    trip = { area: s.details?.area, start: local(s.start), end: local(s.end) }
   const status = s.status === "hold" && s.expires! <= new Date() ? "expired" : s.status
   return (
     <section className="wrap page">
       <EnquirySelection car={name} trip={trip} />
       <div className="panel mx-auto max-w-xl space-y-4">
-        <p className="kicker">{name}</p>
+        <p className="kicker">
+          {name} · {trip.area}
+        </p>
         <h1 className="text-3xl">
           {status === "hold"
             ? "Complete payment"
@@ -45,7 +47,9 @@ export default async function Status({ params }: { params: Promise<{ id: string 
         </p>
         <h2>{rupees(s.details!.price.total)}</h2>
         <p className="text-xs break-all">Reference {id}</p>
-        <Link className="link" href="/account">My trips and invoices</Link>
+        <Link className="link" href="/account">
+          My trips and invoices
+        </Link>
         {status === "hold" && (
           <Pay
             order={s.orderId!}

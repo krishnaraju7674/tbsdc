@@ -28,6 +28,7 @@ export const slots = pgTable("reservations", {
   payment: text().unique(),
   approved: boolean().default(false),
   details: jsonb().$type<{
+    area?: string
     rules: Rules
     options: Options
     price: ReturnType<typeof quote>

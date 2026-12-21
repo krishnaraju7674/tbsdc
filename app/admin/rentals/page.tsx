@@ -193,7 +193,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Pa
               {dateLabel(local(s.end))}
             </summary>
             <p>
-              {s.id} · {s.driver} {s.phone}
+              {s.id} · {s.details?.area} · {s.driver} {s.phone}
             </p>
             {s.status === "service" && action("release", "Remove service block")}
             {s.details && (

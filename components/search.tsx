@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic"
 import { useState } from "react"
 import { CalendarDays, Search, MapPin, ChevronDown, Check } from "lucide-react"
-import { pickup } from "@/config/site"
+import { pickup, branches } from "@/config/site"
 import { dateLabel, validTrip } from "@/lib/trip"
 import type { Filters } from "@/lib/fleet"
 import { Popover, PopoverTrigger, PopoverContent } from "./ui/popover"
@@ -26,6 +26,7 @@ export function SearchBar({
   path?: string
   compact?: boolean
 }) {
+  const [area, setArea] = useState(initial.area ?? pickup)
   const [open, setOpen] = useState("")
   const [start, setStart] = useState(initial.start)
   const [end, setEnd] = useState(initial.end)
@@ -43,7 +44,7 @@ export function SearchBar({
         }
       }}
     >
-      <input type="hidden" name="area" value={pickup} />
+      <input type="hidden" name="area" value={area} />
       {Object.entries(initial).map(
         ([k, v]) =>
           !["area", "start", "end"].includes(k) && <input type="hidden" key={k} name={k} value={v} />,
@@ -64,19 +65,27 @@ export function SearchBar({
             <MapPin className={icon} />
             <span>
               <span className={title}>Pickup location</span>
-              <span className={valueClass}>{pickup}</span>
+              <span className={valueClass}>{area}</span>
             </span>
             <ChevronDown size={16} className="text-secondary ml-auto" />
           </PopoverTrigger>
           <PopoverContent>
-            <button
-              type="button"
-              className="flex items-center gap-2 text-sm font-semibold min-h-11"
-              onClick={() => setOpen("")}
-            >
-              <Check className="text-primary" size={18} />
-              {pickup}
-            </button>
+            {branches
+              .filter((b) => path === "/cars" || b.area === area)
+              .map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  className="flex items-center gap-2 text-sm font-semibold min-h-11"
+                  onClick={() => {
+                    setArea(b.area)
+                    setOpen("")
+                  }}
+                >
+                  {area === b.area && <Check className="text-primary" size={18} />}
+                  {b.city} · {b.area}
+                </button>
+              ))}
           </PopoverContent>
         </Popover>
         {(["start", "end"] as const).map((k) => {

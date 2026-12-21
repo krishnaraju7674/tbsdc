@@ -1,3 +1,4 @@
+import { primary } from "../config/site"
 import type { Car } from "../lib/fleet"
 
 // Illustrations and example specs only. Never publish these as real cars.
@@ -12,6 +13,7 @@ function sample(
   seats = 5,
 ): Car {
   return {
+    branch: primary.id,
     id: "00000000-0000-4000-8000-00000000000" + n,
     slug: name.toLowerCase().replaceAll(" ", "-"),
     name,

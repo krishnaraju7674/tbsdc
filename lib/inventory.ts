@@ -5,7 +5,7 @@ import { database } from "@/db/connection"
 import { cars } from "@/db/schema"
 import { samples } from "@/db/samples"
 import { demo, storageHost } from "./env"
-import { site } from "@/config/site"
+import { site, branches } from "@/config/site"
 import type { Car } from "./fleet"
 export function resolvePhotos(car: Car) {
   return {
@@ -25,5 +25,7 @@ export const fleet = cache(async (): Promise<Car[]> => {
       .from(cars)
       .where(and(eq(cars.published, true), eq(cars.sample, false)))
       .orderBy(desc(cars.featured), asc(cars.name))
-  ).map(resolvePhotos)
+  )
+    .filter((c) => branches.some((b) => b.id === c.branch))
+    .map(resolvePhotos)
 })
