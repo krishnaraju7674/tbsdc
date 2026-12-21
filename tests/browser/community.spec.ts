@@ -16,9 +16,9 @@ test("local guides, blog and rental markup", async ({ page }) => {
 })
 test("private pages remain closed in preview", async ({ page, request }) => {
   await page.goto("/account")
-  await expect(page.getByRole("button", { name: "Send code" })).toBeDisabled()
-  const invoice = await request.get("/account/invoices/" + crypto.randomUUID())
-  expect(invoice.status()).toBe(404)
+  await expect(page).toHaveURL(/\/contact$/)
+  const invoice = await request.get("/account/invoices/" + crypto.randomUUID(), { maxRedirects: 0 })
+  expect(invoice.status()).toBe(307)
   await page.goto("/admin/community")
   await expect(page).toHaveURL(/\/admin$/)
 })

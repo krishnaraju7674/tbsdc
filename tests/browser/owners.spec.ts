@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test"
-test("owner preview stays disabled and the inbox is private", async ({ page }) => {
+test("owner page uses direct contact and the inbox is private", async ({ page }) => {
   await page.goto("/attach-car")
   await expect(page.getByRole("heading", { name: "Attach your car" })).toBeVisible()
-  await expect(page.getByRole("button", { name: "Submit enquiry" })).toBeDisabled()
-  await expect(page.getByLabel("Pickup city")).toHaveValue("hyderabad")
+  await expect(page.locator("main form")).toHaveCount(0)
+  await expect(page.locator("main").getByText("WhatsApp", { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.goto("/admin/owners")
   await expect(page).toHaveURL(/\/admin$/)

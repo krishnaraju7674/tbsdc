@@ -93,6 +93,12 @@ Before release, test with a separate staging project. Confirm access is denied t
 6. Optional booking SMS uses [Twilio Messages](https://www.twilio.com/docs/messaging/api/message-resource). Configure the server-only Twilio settings in [.env.example](.env.example) and Vercel. Verify sender and template approval for India before enabling. Set `BOOKING_SMS_TEMPLATE` to approved text using any of `{car}`, `{reference}`, `{pickup}`, `{return}` (dates in IST), then set `BOOKING_SMS_ENABLED=true` and redeploy. Keep disabled for preview. No credentials or template are supplied.
 7. With a controlled staging recipient, replay the same captured-payment event. Expect a single confirmation record. Accepted indicates provider submission only. Review delivery in Twilio. Admin can send queued, disabled or rejected messages after setup. Check provider records manually for stuck sending or uncertain review states before any further contact.
 
+## Current launch mode
+
+`site.onlineBooking` is false in [config/site.ts](config/site.ts). Customers use WhatsApp and phone. Date selection helps prepare an enquiry. Staff confirm availability and record bookings manually. Owner enquiries also use direct contact. Online checkout, My trips and payment webhooks are disabled.
+
+For the contact-only launch, set `SITE_URL`, `CALL_NUMBER` and `WHATSAPP_NUMBER` with the country code and digits only for both numbers. Set `DEMO_MODE=false` and leave `DATABASE_URL` unset to use the configured fleet and published starter guides without Supabase. Verify both links before going live. Supplying a database switches inventory and content to database records. Complete the online service setup and staging checks before re-enabling online booking.
+
 ## Phase 4 · Car owners and cities
 
 Run `npm run db:migrate` before deploying. Migration 0003 assigns existing cars to Hyderabad and creates the RLS-protected owner inbox. No additional secrets are needed. Configure Supabase phone OTP and its rate limits, admin IDs and the approved privacy notice before collecting real enquiries. Include owner data use and retention in your privacy review.
