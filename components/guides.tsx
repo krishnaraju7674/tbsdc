@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { site } from "@/config/site"
 import { ArrowRight, MapPin, Star } from "lucide-react"
 import { content, pathOf, publicReviews } from "@/lib/content"
 export function ArticleText({ body }: { body: string }) {
@@ -34,6 +35,7 @@ export async function Areas() {
 }
 export async function Reviews() {
   const rows = await publicReviews()
+  if (!site.onlineBooking && !rows.length) return null
   return (
     <section className="wrap mt-12">
       <h2>Customer reviews</h2>

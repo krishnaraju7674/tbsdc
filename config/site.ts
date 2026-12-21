@@ -1,5 +1,6 @@
 // Public business details. Never place keys or database URLs here.
 export const site = {
+  onlineBooking: false,
   name: "Tulja Bhavani Self Drive Cars",
   brand: "Tulja Bhavani",
   tagline: "Self Drive Cars",
@@ -114,7 +115,7 @@ export const navigation = [
   ["Blog", "/blog"],
   ["About us", "/about"],
   ["Contact", "/contact"],
-  ["My trips", "/account"],
+  ...(site.onlineBooking ? ([["My trips", "/account"]] as const) : []),
 ] as const
 
 export const faq = [
@@ -130,7 +131,7 @@ export const faq = [
   ],
   [
     "How do I check a car for my dates?",
-    "Choose your pickup and return times to check availability. A payment hold lasts 10 minutes. Your booking is confirmed once payment is verified.",
+    "Choose a car and your pickup and return times. Send your dates on WhatsApp or call us to confirm availability and the total price.",
   ],
   [
     "What’s included in a quote?",

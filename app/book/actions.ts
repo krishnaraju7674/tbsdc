@@ -1,5 +1,5 @@
 "use server"
-import { branchFor } from "@/config/site"
+import { site, branchFor } from "@/config/site"
 import { z } from "zod"
 import { and, eq, sql } from "drizzle-orm"
 import { authClient } from "@/lib/admin"
@@ -35,6 +35,7 @@ export async function otp(phone: string, token?: string) {
   return !(await api.verifyOtp({ phone: number, token, type: "sms" })).error
 }
 export async function checkout(input: unknown, form?: FormData) {
+  if (!site.onlineBooking) return { error: "Please contact us by WhatsApp or phone to book." }
   const data = z.object({ car: slug, trip: tripSchema, options }).safeParse(input)
   if (!data.success || !data.data.trip.start || !data.data.trip.end)
     return { error: "Choose valid future dates and check your options." }

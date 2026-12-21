@@ -4,7 +4,7 @@ import { and, desc, eq, asc } from "drizzle-orm"
 import { database } from "@/db/connection"
 import { cars } from "@/db/schema"
 import { ownerFleet } from "@/db/owner-fleet"
-import { demo, storageHost } from "./env"
+import { catalogueOnly, storageHost } from "./env"
 import { site, branches } from "@/config/site"
 import type { Car } from "./fleet"
 export function resolvePhotos(car: Car) {
@@ -18,7 +18,7 @@ export function resolvePhotos(car: Car) {
   }
 }
 export const fleet = cache(async (): Promise<Car[]> => {
-  if (demo) return ownerFleet
+  if (catalogueOnly) return ownerFleet
   return (
     await database()
       .select()

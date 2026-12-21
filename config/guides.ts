@@ -49,7 +49,7 @@ export const guides: (typeof pages.$inferInsert)[] = [
     "Meeting friends around ECIL before a weekend drive? Plan the pickup and your first passenger stop separately.",
     "The driver can collect the car in Nagaram before meeting the group. Count the journey to ECIL and the return to Nagaram when estimating kilometres. For a full car, check luggage capacity with the team before booking.",
     "Can I choose ECIL as a second branch?",
-    "The only listed branch is in Nagaram. Check address delivery separately at checkout.",
+    "The only listed branch is in Nagaram. Ask us about delivery to your address.",
   ),
   area(
     "as-rao-nagar",
@@ -57,7 +57,7 @@ export const guides: (typeof pages.$inferInsert)[] = [
     "Planning errands around AS Rao Nagar? Build the trip around the last time you need the car, including the drive back to Nagaram.",
     "For several short stops, add up the full route before picking a distance plan. Allow time to park and load purchases. A larger vehicle may suit a group, but check access to your final stop before choosing it.",
     "How do I check delivery to my building?",
-    "If delivery is enabled, enter the complete address at checkout to check the route and charge.",
+    "Share your address with our team to check delivery options and charges.",
   ),
   area(
     "uppal",
@@ -93,7 +93,7 @@ export const guides: (typeof pages.$inferInsert)[] = [
     "pickup-checklist",
     "A pickup checklist for your first self-drive trip",
     "A few minutes at handover can make the return much easier.",
-    "Before you leave home\nSave the Nagaram pin, check the documents page and confirm what to bring. Keep your booking reference accessible on your phone.\n\nAt the car\nWalk around with the team. Note the fuel level, odometer and any existing marks. Ask how to open the fuel cap, adjust mirrors and use the lights before setting off.\n\nFor the return\nKeep the pickup pin and planned return time handy. If your plans change, request an extension from My trips and wait for confirmation of the new time.",
+    "Before you leave home\nSave the Nagaram pin, check the documents page and confirm what to bring. Keep your booking reference accessible on your phone.\n\nAt the car\nWalk around with the team. Note the fuel level, odometer and any existing marks. Ask how to open the fuel cap, adjust mirrors and use the lights before setting off.\n\nFor the return\nKeep the pickup pin and planned return time handy. If your plans change, contact us by WhatsApp or phone to request an extension and wait for confirmation of the new time.",
   ),
   post(
     "planning-a-weekend-rental",

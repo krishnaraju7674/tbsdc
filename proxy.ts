@@ -1,7 +1,14 @@
+import { site } from "./config/site"
 import { type NextRequest, NextResponse } from "next/server"
 import { createServerClient } from "@supabase/ssr"
 
 export async function proxy(req: NextRequest) {
+  if (!site.onlineBooking && /^\/(book|account)(\/|$)/.test(req.nextUrl.pathname)) {
+    if (req.method !== "GET" && req.method !== "HEAD") return new NextResponse(null, { status: 404 })
+    return NextResponse.redirect(
+      new URL(req.nextUrl.pathname.startsWith("/book") ? "/cars" : "/contact", req.url),
+    )
+  }
   const url = process.env.SUPABASE_URL,
     key = process.env.SUPABASE_PUBLISHABLE_KEY
   if (!url || !key || process.env.DEMO_MODE === "true") return NextResponse.next()
@@ -23,4 +30,3 @@ export async function proxy(req: NextRequest) {
   return response
 }
 export const config = { matcher: ["/admin/:path*", "/book/:path*", "/account/:path*"] }
-

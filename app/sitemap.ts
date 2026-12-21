@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "/attach-car",
     ...branches.map((b) => "/cities/" + b.id),
-    ...navigation.map(([, path]) => path).filter((path) => path !== "/account"),
+    ...navigation.map(([, path]) => String(path)).filter((path) => path !== "/account"),
     ...(await content("area")).map(pathOf),
     ...(await content("post")).map(pathOf),
     ...Object.entries(site.policies)

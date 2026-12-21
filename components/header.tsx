@@ -33,6 +33,7 @@ export function ContactButtons({
   trip?: Trip
   className?: string
 }) {
+  const owner = usePathname() === "/attach-car"
   const [notice, setNotice] = useState<"whatsapp" | "call" | null>(null)
   return (
     <div className={cn("flex gap-2.5 [&>*]:flex-1", className)}>
@@ -58,7 +59,16 @@ export function ContactButtons({
               className={style}
               href={
                 wa
-                  ? "https://wa.me/" + number + "?text=" + encodeURIComponent(enquiry(car, trip))
+                  ? "https://wa.me/" +
+                    number +
+                    "?text=" +
+                    encodeURIComponent(
+                      owner
+                        ? "Hi " +
+                            site.brand +
+                            "! I would like to enquire about attaching my car to your fleet."
+                        : enquiry(car, trip),
+                    )
                   : "tel:+" + number
               }
             >

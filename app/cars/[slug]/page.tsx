@@ -13,7 +13,7 @@ import { Availability } from "@/components/availability"
 import { Button } from "@/components/ui/button"
 import { localNow } from "@/lib/trip"
 import { type Params, slug, dayRate, rupees, days, dateLabel, tripLink, tripSchema } from "@/lib/fleet"
-import { branchFor } from "@/config/site"
+import { site, branchFor } from "@/config/site"
 import { pageMeta } from "@/lib/meta"
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Params> }
 async function getCar(params: Props["params"]) {
@@ -111,14 +111,14 @@ export default async function Details({ params, searchParams }: Props) {
                   Add your trip dates
                 </a>
               )}
-              {free ? (
+              {!free ? (
+                <p role="alert">Unavailable for these dates. Choose another time.</p>
+              ) : site.onlineBooking ? (
                 <Button asChild className="w-full mt-3">
                   <Link href={"/book?" + paramsForBooking}>{demo ? "Preview booking" : "Book now"}</Link>
                 </Button>
               ) : (
-                <p role="alert" className="text-red-700">
-                  Unavailable for these dates. Choose another time.
-                </p>
+                <p className="mt-3 font-semibold">Book by WhatsApp or phone</p>
               )}
             </div>
             <ContactButtons numbers={contacts} car={c.name} trip={trip} className="flex-wrap" />
@@ -133,7 +133,9 @@ export default async function Details({ params, searchParams }: Props) {
           </p>
         )}
         <SearchBar initial={trip} key={JSON.stringify(trip)} compact path={"/cars/" + c.slug} />
-        <Availability today={localNow().slice(0, 10)} blocks={await calendar(c.id)} preview={demo} />
+        {site.onlineBooking && (
+          <Availability today={localNow().slice(0, 10)} blocks={await calendar(c.id)} preview={demo} />
+        )}
         <p className="mt-3 text-sm">
           Applying dates updates the rate and WhatsApp enquiry. It does not reserve the car.
         </p>

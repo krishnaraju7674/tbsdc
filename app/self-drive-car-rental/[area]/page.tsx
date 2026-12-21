@@ -46,7 +46,7 @@ export default async function Area(props: Props) {
                   (p.distance
                     ? "Estimated " + rupees(rate * p.distance) + " for " + p.distance + " km. "
                     : "") +
-                  "Check the address at checkout for the actual charge."
+                  "Confirm the charge for your address with our team."
                 : "Contact our team to confirm delivery and fees for your address."}
             </p>
           </aside>

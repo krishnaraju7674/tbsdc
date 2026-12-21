@@ -2,13 +2,14 @@ import { eq, sql, and } from "drizzle-orm"
 import { database } from "@/db/connection"
 import { slots, events } from "@/db/rental"
 import { paymentEvent } from "@/lib/webhook"
+import { site } from "@/config/site"
 import { demo } from "@/lib/env"
 import { after } from "next/server"
 import { messages } from "@/db/community"
 import { smsReady, sendConfirmation } from "@/lib/sms"
 export async function POST(req: Request) {
   const id = req.headers.get("x-razorpay-event-id")
-  if (demo || !id || id.length > 160) return new Response(null, { status: 400 })
+  if (!site.onlineBooking || demo || !id || id.length > 160) return new Response(null, { status: 400 })
   let payment
   try {
     payment = paymentEvent(

@@ -116,11 +116,11 @@ export default async function Home() {
                 "Pick your dates",
                 "Choose a pickup and return time in Indian Standard Time.",
               ],
-              [CarFront, "Compare cars", "Find the seats, fuel and transmission that suit your trip."],
+              [CarFront, "Compare cars", "Browse the photos and compare daily rates."],
               [
                 MessageCircle,
                 "Book your trip",
-                "Check the total, verify your phone and driver details, then pay to confirm your booking.",
+                "Message us on WhatsApp or call to confirm availability, the total price and your booking.",
               ],
             ] as const
           ).map(([Icon, title, body]) => (

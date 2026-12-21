@@ -5,10 +5,10 @@ import { database } from "@/db/connection"
 import { pages, reviews } from "@/db/community"
 import { slots } from "@/db/rental"
 import { guides } from "@/config/guides"
-import { demo } from "./env"
+import { demo, catalogueOnly } from "./env"
 export type Guide = typeof pages.$inferInsert
 export const content = cache(async (kind: Guide["kind"]): Promise<Guide[]> => {
-  if (demo) return guides.filter((p) => p.kind === kind)
+  if (catalogueOnly) return guides.filter((p) => p.kind === kind && (demo || p.published))
   return database()
     .select()
     .from(pages)
@@ -17,7 +17,7 @@ export const content = cache(async (kind: Guide["kind"]): Promise<Guide[]> => {
 })
 export const pathOf = (p: Guide) => (p.kind === "area" ? "/self-drive-car-rental/" : "/blog/") + p.slug
 export const publicReviews = cache(async () => {
-  if (demo) return []
+  if (catalogueOnly) return []
   return database()
     .select({ stars: reviews.stars, body: reviews.body })
     .from(reviews)

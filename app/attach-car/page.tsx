@@ -2,7 +2,9 @@ import Link from "next/link"
 import { CarFront } from "lucide-react"
 import { pageMeta } from "@/lib/meta"
 import { verifiedPhone } from "@/lib/customer"
-import { customerReady } from "@/lib/env"
+import { site } from "@/config/site"
+import { ContactButtons } from "@/components/header"
+import { contacts, customerReady } from "@/lib/env"
 import { Login } from "../account/login"
 import { OwnerForm } from "./form"
 export const dynamic = "force-dynamic"
@@ -22,8 +24,7 @@ export default async function Attach() {
         <p className="kicker">For car owners</p>
         <h1>Attach your car</h1>
         <p className="text-lg max-w-lg">
-          Interested in adding your car to our self-drive fleet? Verify your mobile number and share your
-          car’s make, model and year.
+          Interested in adding your car to our self-drive fleet? Share your car’s make, model and year.
         </p>
         <p>
           The team will review your enquiry privately. Your car stays off the public fleet until a
@@ -34,7 +35,13 @@ export default async function Attach() {
           Privacy policy →
         </Link>
       </div>
-      {customerReady && !phone ? (
+      {!site.onlineBooking ? (
+        <div className="panel space-y-4">
+          <h2>Speak to the team</h2>
+          <p>Send your vehicle details on WhatsApp or call us to discuss your car.</p>
+          <ContactButtons numbers={contacts} />
+        </div>
+      ) : customerReady && !phone ? (
         <Login ready owner />
       ) : (
         <OwnerForm id={crypto.randomUUID()} phone={phone} />

@@ -58,7 +58,7 @@ export function FleetBrowser({ cars, initial, invalid }: Props) {
       ) : (
         start && (
           <p className="mt-4 text-sm">
-            Times are in IST. Availability is checked again before payment.{" "}
+            Times are in IST. Confirm availability by WhatsApp or phone.{" "}
             <a className="link" href={filterUrl({ ...choices, area })}>
               Clear dates
             </a>

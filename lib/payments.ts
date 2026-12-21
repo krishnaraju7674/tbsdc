@@ -1,7 +1,9 @@
 import "server-only"
 import { createClient } from "@supabase/supabase-js"
+import { site } from "@/config/site"
 import { demo } from "./env"
 export const ready = Boolean(
+  site.onlineBooking &&
   !demo &&
   process.env.SUPABASE_URL &&
   process.env.SUPABASE_PUBLISHABLE_KEY &&
