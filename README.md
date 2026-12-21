@@ -1,6 +1,8 @@
 # Tulja Bhavani Self Drive Cars
 
-Phase 1 includes the public site, fleet and daily-rate administration. The homepage, fleet list and individual car pages run on Next.js App Router with TypeScript, Tailwind CSS and shadcn/ui components. Drizzle manages PostgreSQL on Supabase. Customer profiles are unnecessary for enquiries.
+[Phase 2 setup, operational assumptions and staging checklist](docs/booking.md) covers availability, checkout, storage, payments and the booking dashboard.
+
+The project includes the public site, fleet and daily-rate administration. The homepage, fleet list and individual car pages run on Next.js App Router with TypeScript, Tailwind CSS and shadcn/ui components. Drizzle manages PostgreSQL on Supabase. Customer profiles are unnecessary for enquiries.
 
 ## Run locally
 
@@ -14,7 +16,7 @@ npm run dev
 
 Skip the copy if you have an existing environment file. Open [the site](http://localhost:3000). With `DEMO_MODE=true`, no external accounts are needed. The demo has a read-only sample fleet, an unavailable admin sign-in, an empty sitemap and a noindex directive. Use a new port with `npm run dev -- --port 3020` if needed.
 
-The fleet filters immediately by name, type, seats, fuel, transmission and maximum daily rate. Sorting and filters are saved in the URL. Resetting filters keeps the selected dates. Dates use India time and change the first 24-hour rate and the enquiry message. They do **not** check availability or reserve a car. There is no checkout in this phase.
+The fleet filters immediately by name, type, seats, fuel, transmission and maximum daily rate. Sorting and filters are saved in the URL. Resetting filters keeps the selected dates. Dates use India time and change the first 24-hour rate and the enquiry message. In live mode a date search excludes occupied cars. A reservation is confirmed only by a verified payment webhook.
 
 ## Settings
 
@@ -77,10 +79,10 @@ Before release, test with a separate staging project. Confirm access is denied t
 - The supplied name, Nagaram address, 24-hour opening and [pickup pin](https://maps.app.goo.gl/BoCK3QciaytNa83g8) are configured. If the location changes, update both the shared link and the coordinates in `site.pickupMap`.
 - Provide both contact numbers. No number from the reference business has been used.
 - Replace the sample branding, illustrated banner, fleet names, specs, colours and photos. The generated WebP files are in [public](public) and [public/fleet](public/fleet). See [artwork prompts and provenance](docs/artwork.md).
-- Enter verified rates, applicable weekend days and deposits. Confirm plan availability, included distance, extra hours and kilometres, grace periods, late fees, damage cover, delivery and zero-deposit terms. These are enquiry topics only.
+- Enter verified rates, applicable weekend days and deposits. Confirm plan availability, included distance, extra hours and kilometres, grace periods, late fees, damage cover, delivery and zero-deposit terms. Configure approved rates in the rental dashboard.
 - Supply current offers and the approved cancellation and refund, terms, privacy and document policies. Empty policy pages are marked pending and excluded from indexing. Check the FAQ wording.
 - Provide genuine customer reviews for the review phase. No reviews, ratings, app downloads, branch locations, offers or marketing claims have been imported from the reference.
 
 ## Scope after approval
 
-Phase 2 will add live availability, cleaning buffers, an exclusion constraint across holds, bookings and service blocks, overlap and concurrency tests, complete trip pricing, OTP, private documents, verified payment webhooks, coupons and calendar operations. Phase 3 covers area pages, blog, structured data, reviews, notifications and accounts. Phase 4 covers owner leads and additional cities.
+Phase 3 covers area pages, blog, structured data, reviews, notifications and accounts. Phase 4 covers owner leads and additional cities.
