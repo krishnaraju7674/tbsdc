@@ -8,6 +8,13 @@
       "when": 1797850917465,
       "tag": "0000_nosy_vulcan",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797868691637,
+      "tag": "0001_rich_prima",
+      "breakpoints": true
     }
   ]
 }

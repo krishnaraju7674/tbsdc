@@ -1,4 +1,5 @@
 import { it, expect } from "vitest"
+import {btree_gist} from "@electric-sql/pglite/contrib/btree_gist"
 import { PGlite } from "@electric-sql/pglite"
 import { drizzle } from "drizzle-orm/pglite"
 import { migrate } from "drizzle-orm/pglite/migrator"
@@ -6,7 +7,7 @@ import { eq } from "drizzle-orm"
 import { cars } from "../db/schema"
 import { samples } from "../db/samples"
 it("runs migrations, protects draft inventory, and persists real-car edits", async () => {
-  const pg = new PGlite()
+  const pg = new PGlite({extensions:{btree_gist}})
   const db = drizzle(pg)
   try {
     await migrate(db, { migrationsFolder: "db/migrations" })
@@ -31,3 +32,4 @@ it("runs migrations, protects draft inventory, and persists real-car edits", asy
     await pg.close()
   }
 })
+
