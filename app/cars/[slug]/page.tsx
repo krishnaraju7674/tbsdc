@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import {ProductSchema} from "@/components/structured"
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
 import { Gallery } from "@/components/gallery"
@@ -49,6 +50,7 @@ export default async function Details({ params, searchParams }: Props) {
   return (
     <div className="wrap pb-14 pt-5">
       <EnquirySelection car={c.name} trip={trip} />
+      <ProductSchema car={c}/>
       <Link className="link mb-3" href={tripLink("/cars", trip)}>
         <ChevronLeft size={18} />
         All cars

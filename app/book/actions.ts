@@ -2,6 +2,7 @@
 import { z } from "zod"
 import { and, eq, sql } from "drizzle-orm"
 import { authClient } from "@/lib/admin"
+import {customerReady} from "@/lib/env"
 import { database } from "@/db/connection"
 import { slots } from "@/db/rental"
 import { options, instant } from "@/lib/rental"
@@ -13,7 +14,7 @@ import { saveImage } from "@/lib/private-image"
 
 export async function otp(phone: string, token?: string) {
   if (
-    !ready ||
+    !customerReady ||
     !z
       .string()
       .regex(/^\d{10}$/)

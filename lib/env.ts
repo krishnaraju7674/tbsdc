@@ -14,6 +14,7 @@ export const origin = new URL(
     (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : "http://localhost:3000"),
 )
 export const storageHost = process.env.SUPABASE_URL || ""
+export const customerReady=Boolean(!demo&&process.env.DATABASE_URL&&storageHost&&process.env.SUPABASE_PUBLISHABLE_KEY)
 export const adminIds = (process.env.ADMIN_USER_IDS || "")
   .split(",")
   .map((v) => v.trim())

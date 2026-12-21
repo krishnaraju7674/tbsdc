@@ -62,8 +62,10 @@ export const navigation = [
   ["Our cars", "/cars"],
   ["Offers", "/offers"],
   ["Pricing", "/pricing"],
+  ["Blog", "/blog"],
   ["About us", "/about"],
   ["Contact", "/contact"],
+  ["My trips", "/account"],
 ] as const
 
 export const faq = [

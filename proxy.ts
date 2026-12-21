@@ -22,5 +22,5 @@ export async function proxy(req: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store")
   return response
 }
-export const config = { matcher: ["/admin/:path*", "/book/:path*"] }
+export const config = { matcher: ["/admin/:path*", "/book/:path*", "/account/:path*"] }
 

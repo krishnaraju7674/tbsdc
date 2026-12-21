@@ -2,11 +2,14 @@ import type { MetadataRoute } from "next"
 import { demo, origin } from "@/lib/env"
 import { navigation, site } from "@/config/site"
 import { fleet } from "@/lib/inventory"
+import {content,pathOf} from "@/lib/content"
 export const dynamic = "force-dynamic"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (demo) return []
   const paths = [
-    ...navigation.map(([, path]) => path),
+    ...navigation.map(([, path]) => path).filter(path=>path!=="/account"),
+    ...(await content("area")).map(pathOf),
+    ...(await content("post")).map(pathOf),
     ...Object.entries(site.policies)
       .filter(([, p]) => p.body)
       .map(([key]) => "/policies/" + key),
