@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { site } from "@/config/site"
 import { demo, origin, contacts } from "@/lib/env"
+import { socialMetadata } from "@/lib/meta"
 import { Header, MobileContacts, EnquiryProvider } from "@/components/header"
 import { Footer } from "@/components/info"
 import "./globals.css"
@@ -21,12 +22,7 @@ export const metadata: Metadata = {
   title: { default: site.name, template: "%s | " + site.name },
   icons: { icon: site.logo },
   robots: demo ? { index: false, follow: false } : undefined,
-  openGraph: {
-    images: [{ url: site.hero, alt: "Illustrative car in " + site.city }],
-    siteName: site.name,
-    type: "website",
-    locale: "en_IN",
-  },
+  ...socialMetadata("/", site.name),
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

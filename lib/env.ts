@@ -11,10 +11,7 @@ export const demo =
   process.env.DEMO_MODE === "true" ||
   (!process.env.DEMO_MODE && !process.env.DATABASE_URL && !process.env.VERCEL)
 export const catalogueOnly = demo || (!site.onlineBooking && !process.env.DATABASE_URL)
-export const origin = new URL(
-  process.env.SITE_URL ||
-    (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : "http://localhost:3000"),
-)
+export const origin = new URL(site.productionUrl)
 export const storageHost = process.env.SUPABASE_URL || ""
 export const customerReady = Boolean(
   site.onlineBooking &&

@@ -1,5 +1,6 @@
 // Public business details. Never place keys or database URLs here.
 export const site = {
+  productionUrl: "https://tb-self-drives.vercel.app",
   onlineBooking: false,
   mainContact: "919392674485",
   name: "Tulja Bhavani Self Drive Cars",
