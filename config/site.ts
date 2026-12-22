@@ -15,6 +15,8 @@ export const site = {
     {
       name: "Mahindra Thar",
       slug: "mahindra-thar",
+      fuel: "Petrol",
+      transmission: "Manual",
       modelYear: 2026,
       bookingContact: "919392674485",
       category: "SUV",
@@ -27,6 +29,8 @@ export const site = {
     {
       name: "Maruti Suzuki Baleno",
       slug: "maruti-suzuki-baleno",
+      fuel: "Petrol",
+      transmission: "Manual",
       modelYear: 2026,
       bookingContact: "919392674485",
       category: "Hatchback",
@@ -39,6 +43,8 @@ export const site = {
     {
       name: "Toyota Glanza",
       slug: "toyota-glanza",
+      fuel: "Petrol",
+      transmission: "Manual",
       modelYear: 2026,
       bookingContact: "916303485913",
       category: "Hatchback",
@@ -51,6 +57,8 @@ export const site = {
     {
       name: "Maruti Suzuki Swift",
       slug: "maruti-suzuki-swift",
+      fuel: "Petrol",
+      transmission: "Manual",
       modelYear: 2023,
       bookingContact: "919989631159",
       category: "Hatchback",
@@ -63,6 +71,8 @@ export const site = {
     {
       name: "Maruti Suzuki Baleno 2",
       slug: "maruti-suzuki-baleno-2",
+      fuel: "Petrol",
+      transmission: "Manual",
       modelYear: 2026,
       bookingContact: "919493801198",
       category: "Hatchback",

@@ -25,7 +25,7 @@ Keep `.env.local` out of Git. Never paste a database connection string, admin pa
 | Variable | Value |
 | --- | --- |
 | `DEMO_MODE` | Set to `true` for the sample fleet. Use `false` for database inventory and the admin area. |
-| `SITE_URL` | Absolute canonical origin of the website, including HTTPS on Vercel. |
+| `site.productionUrl` in config/site.ts | Public origin for canonical links, sitemap and social images. |
 | `CALL_NUMBER` | Verified international number with country code and digits only. Blank uses the configured main number. |
 | `WHATSAPP_NUMBER` | Verified WhatsApp number in the same format. Blank uses the configured main number. |
 | `DATABASE_URL` | Server-only Supabase Postgres URL with a role allowed to read and manage the fleet. Use a pooler URL for Vercel and a direct or session connection for migrations. |
@@ -41,7 +41,7 @@ Keep `.env.local` out of Git. Never paste a database connection string, admin pa
 2. Run `npm run db:migrate` against the intended project. The checked-in migration creates `cars` with row-level security and no general client access. Use `npm run db:generate` after changes to [the schema](db/schema.ts) and review generated SQL before applying it.
 3. Enable email and password sign-in. Provision the staff user in Supabase Auth. Put that user's UUID in `ADMIN_USER_IDS`. There is no public registration page and no default login. The server verifies the user and allowlist on every admin read and write.
 4. In the Supabase SQL editor, run [db/storage.sql](db/storage.sql) once. First replace `array[]::uuid[]` with a list in the form `array['actual-staff-uuid']::uuid[]` using the same trusted UUIDs. For later staff changes, update the existing insert policy as well as the environment. Verify the `car-photos` bucket is public and no other policies grant untrusted write access.
-5. Apply migration 0004 and run `npm run db:seed` to create five **unpublished** drafts from the owner fleet in [config/site.ts](config/site.ts). Conflicting IDs or slugs are skipped. Check any old sample drafts with matching slugs before publishing. Demo mode displays these five vehicles without database access. Thar costs ₹2,500 for 12 hours and ₹3,500 for 24 hours. The five-seater Baleno, Glanza and Swift cost ₹1,300 for 12 hours and ₹2,200 for 24 hours. The 12-hour offers are for direct enquiries only. A single rate currently applies all week. Confirm fuel, seats, gearbox, colours, deposit and availability in admin before publishing. Only the sixteen privacy-checked WebP copies belong on the site. Never upload originals with readable plates, including background vehicles.
+5. Apply migration 0004 and run `npm run db:seed` to create five **unpublished** drafts from the owner fleet in [config/site.ts](config/site.ts). Conflicting IDs or slugs are skipped. Check any old sample drafts with matching slugs before publishing. Demo mode displays these five vehicles without database access. Thar costs ₹2,500 for 12 hours and ₹3,500 for 24 hours. The five-seater Baleno, Glanza and Swift cost ₹1,300 for 12 hours and ₹2,200 for 24 hours. The 12-hour offers are for direct enquiries only. A single rate currently applies all week. All five cars are Petrol and Manual. Confirm seats, colours, deposit and availability in admin before publishing. Only the sixteen privacy-checked WebP copies belong on the site. Never upload originals with readable plates, including background vehicles.
 6. Restart and visit [admin](http://localhost:3000/admin). Add a vehicle or edit a draft. Give each physical car a unique URL slug that includes its model. Check the specs, remove sample illustrations, upload a real photo and select Published. Select Featured to include it on the homepage. Each save accepts one JPEG, PNG or WebP up to 4 MB and 24 megapixels. The server decodes, resizes and converts it to WebP. Up to ten images are supported.
 7. Enter prices in rupees. Amounts are stored in integer paise. The standard rate alone applies every day. To use a weekend rate set both rates and choose the days. Leave prices empty to show “Price on request”. A blank deposit means unconfirmed. A zero deposit is an explicit policy choice. Vehicles without rates are excluded from budget searches.
 
@@ -71,7 +71,7 @@ Before release, test with a separate staging project. Confirm access is denied t
 ## Vercel
 
 1. Import the Git repository as a Next.js project, select Node.js 24 and use the default project root. Install with `npm ci` and build with `npm run build`.
-2. Use separate environment settings per deployment. Preview can use `DEMO_MODE=true`. For production, apply the migration and Storage policy to the live project, set `DEMO_MODE=false`, add the remaining settings above, and set the final domain in `SITE_URL`.
+2. Use separate environment settings per deployment. Preview can use `DEMO_MODE=true`. For production, apply the migration and Storage policy to the live project, set `DEMO_MODE=false`, add the remaining settings above, and set the final domain in `site.productionUrl`.
 3. Deploy, then check the canonical URLs, sharing image, /robots.txt, /sitemap.xml, photos, contact actions and admin login. Only published real cars and completed policies belong in the live sitemap. Check metrics again on the actual domain.
 
 ## Replace or confirm before launch
@@ -97,7 +97,7 @@ Before release, test with a separate staging project. Confirm access is denied t
 
 `site.onlineBooking` is false in [config/site.ts](config/site.ts). Customers use WhatsApp and phone. Date selection helps prepare an enquiry. Staff confirm availability and record bookings manually. Owner enquiries also use direct contact. Online checkout, My trips and payment webhooks are disabled.
 
-For the contact-only launch, set `SITE_URL`, `CALL_NUMBER` and `WHATSAPP_NUMBER` with the country code and digits only for both numbers. Set `DEMO_MODE=false` and leave `DATABASE_URL` unset to use the configured fleet and published starter guides without Supabase. Verify both links before going live. Supplying a database switches inventory and content to database records. Complete the online service setup and staging checks before re-enabling online booking.
+For the contact-only launch, set `CALL_NUMBER` and `WHATSAPP_NUMBER` with the country code and digits only for both numbers. Set `DEMO_MODE=false` and leave `DATABASE_URL` unset to use the configured fleet and published starter guides without Supabase. Verify both links before going live. Supplying a database switches inventory and content to database records. Complete the online service setup and staging checks before re-enabling online booking.
 
 ## Phase 4 · Car owners and cities
 
