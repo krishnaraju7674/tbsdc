@@ -29,7 +29,8 @@ test("public social tags and direct image access", async ({ page, request }) => 
   const base = "https://tb-self-drives.vercel.app"
   for (const path of ["/", "/cars", "/cars/mahindra-thar"]) {
     await page.goto(path)
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", base + path)
+    const url = await page.locator('meta[property="og:url"]').getAttribute("content")
+    expect(new URL(url!).href).toBe(base + path)
     for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
       await expect(page.locator(tag)).toHaveAttribute("content", base + "/hyderabad.webp")
     }
