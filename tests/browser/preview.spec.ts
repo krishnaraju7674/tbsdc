@@ -27,7 +27,7 @@ test("home, photo gallery, date selection and car enquiry", async ({ page }) => 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Hyderabad")
-  await expect(page.locator("article")).toHaveCount(4)
+  await expect(page.locator("article")).toHaveCount(5)
   await page.getByRole("button", { name: "Next photo of Mahindra Thar" }).click()
   await expect(page.locator("article").first().getByRole("img")).toHaveAttribute("alt", /2$/)
   await page.getByRole("button", { name: /Pickup date/ }).click()
@@ -58,7 +58,7 @@ test("changing car type immediately shows only that type", async ({ page }) => {
     ["Sedan", 0],
     ["SUV", 1],
     ["MUV", 0],
-    ["Hatchback", 3],
+    ["Hatchback", 4],
   ] as const) {
     await page.getByLabel("All types").selectOption(type)
     await expect(cards).toHaveCount(count)
@@ -68,7 +68,7 @@ test("changing car type immediately shows only that type", async ({ page }) => {
     ).toBeVisible()
   }
   await page.getByLabel("All types").selectOption("")
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
   await page.getByLabel("All types").selectOption("SUV")
   await page.getByRole("link", { name: "View car", exact: true }).first().click()
   await expect(page).toHaveURL(/cars\/mahindra-thar/)
@@ -92,11 +92,15 @@ test("live filters combine, survive refresh and reset without losing trip dates"
   await expect(page).toHaveURL(/start=2099-04-10.*end=2099-04-12/)
   await page.getByLabel("Search by car name").fill("maruti")
   await page.getByLabel("Sort order").selectOption("name")
-  await expect(page.locator("article h3")).toHaveText(["Maruti Suzuki Baleno", "Maruti Suzuki Swift"])
+  await expect(page.locator("article h3")).toHaveText([
+    "Maruti Suzuki Baleno",
+    "Maruti Suzuki Baleno 2",
+    "Maruti Suzuki Swift",
+  ])
   await page.getByLabel("Maximum price per 24 hours").fill("1000")
   await expect(page.getByText(/Only cars with a published rate/)).toBeVisible()
   await page.getByRole("link", { name: "Reset filters" }).click()
-  await expect(page.locator("article")).toHaveCount(4)
+  await expect(page.locator("article")).toHaveCount(5)
   await page.goto("/cars?start=invalid")
   await expect(page.getByRole("alert").filter({ hasText: "Check your dates" })).toBeVisible()
 })
@@ -135,10 +139,10 @@ test("12 and 24 hour prices match across the fleet and pricing table", async ({ 
   for (const path of ["/cars", "/pricing"]) {
     await page.goto(path)
     const rows = page.locator(path === "/cars" ? "article" : "tbody tr")
-    await expect(rows).toHaveCount(4)
-    for (const model of ["Thar", "Baleno", "Swift", "Glanza"]) {
-      const row = rows.filter({ hasText: model })
-      await expect(row).toContainText(model === "Thar" ? "₹2,500" : "₹1,200")
+    await expect(rows).toHaveCount(5)
+    for (const model of ["Thar", "Baleno", "Baleno 2", "Swift", "Glanza"]) {
+      const row = rows.filter({ hasText: model === "Baleno" ? /Baleno(?! 2)/ : model })
+      await expect(row).toContainText(model === "Thar" ? "₹2,500" : "₹1,300")
       await expect(row).toContainText(model === "Thar" ? "₹3,500" : "₹2,200")
     }
   }

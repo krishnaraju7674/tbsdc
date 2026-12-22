@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test"
 
 test("only the car booking panel uses the vehicle contact", async ({ page }) => {
   for (const [slug, number] of [
+    ["maruti-suzuki-baleno-2", "919392674485"],
     ["toyota-glanza", "916303485913"],
     ["mahindra-thar", "919392674485"],
     ["maruti-suzuki-baleno", "919392674485"],
