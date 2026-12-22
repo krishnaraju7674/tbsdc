@@ -12,7 +12,7 @@ it("shows five vehicles with owner rates and privacy-filtered web assets", async
   ])
   expect(matchingCars(ownerFleet, { max: "2200" })).toHaveLength(4)
   const files = ownerFleet.flatMap((c) => c.images)
-  expect(new Set(files).size).toBe(12)
+  expect(new Set(files).size).toBe(16)
   for (const file of files) {
     expect(file).toMatch(/^\/fleet\/verified-[a-z-]+\.webp$/)
     const meta = await sharp("public" + file).metadata()

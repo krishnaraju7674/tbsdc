@@ -14,6 +14,7 @@ export const site = {
     {
       name: "Mahindra Thar",
       slug: "mahindra-thar",
+      modelYear: 2026,
       bookingContact: "919392674485",
       category: "SUV",
       colour: "Black",
@@ -25,6 +26,7 @@ export const site = {
     {
       name: "Maruti Suzuki Baleno",
       slug: "maruti-suzuki-baleno",
+      modelYear: 2026,
       bookingContact: "919392674485",
       category: "Hatchback",
       colour: "Blue",
@@ -36,6 +38,7 @@ export const site = {
     {
       name: "Toyota Glanza",
       slug: "toyota-glanza",
+      modelYear: 2026,
       bookingContact: "916303485913",
       category: "Hatchback",
       colour: "White",
@@ -47,6 +50,7 @@ export const site = {
     {
       name: "Maruti Suzuki Swift",
       slug: "maruti-suzuki-swift",
+      modelYear: 2023,
       bookingContact: "919989631159",
       category: "Hatchback",
       colour: "Grey",
@@ -58,13 +62,14 @@ export const site = {
     {
       name: "Maruti Suzuki Baleno 2",
       slug: "maruti-suzuki-baleno-2",
-      bookingContact: null,
+      modelYear: 2026,
+      bookingContact: "919493801198",
       category: "Hatchback",
       colour: null,
       daily: 2200,
       halfDay: 1300,
       seats: 5,
-      photos: [],
+      photos: ["baleno-two", "baleno-two-front", "baleno-two-rear", "baleno-two-side"],
     },
   ] as const,
   colors: { primary: "#007654", hover: "#005f45", ink: "#111e29", tint: "#e7f7f1", whatsapp: "#087d45" },

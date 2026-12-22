@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test"
 
 test("only the car booking panel uses the vehicle contact", async ({ page }) => {
   for (const [slug, number] of [
-    ["maruti-suzuki-baleno-2", "919392674485"],
+    ["maruti-suzuki-baleno-2", "919493801198"],
     ["toyota-glanza", "916303485913"],
     ["mahindra-thar", "919392674485"],
     ["maruti-suzuki-baleno", "919392674485"],
@@ -10,6 +10,9 @@ test("only the car booking panel uses the vehicle contact", async ({ page }) => 
   ]) {
     await page.goto("/cars/" + slug + "?start=2099-02-01T10%3A00&end=2099-02-02T11%3A00")
     const main = page.locator("main")
+    await expect(
+      main.getByText("Model year " + (slug.endsWith("swift") ? "2023" : "2026")),
+    ).toBeVisible()
     await expect(main.getByRole("link", { name: "Call us" })).toHaveAttribute("href", "tel:+" + number)
     const wa = main.getByRole("link", { name: "WhatsApp" })
     const url = new URL((await wa.getAttribute("href"))!)

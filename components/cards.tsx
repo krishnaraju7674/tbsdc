@@ -1,14 +1,22 @@
-import { Fuel, Users, Settings2, ArrowRight } from "lucide-react"
+import { site } from "@/config/site"
+import { CalendarDays, Fuel, Users, Settings2, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { Button } from "./ui/button"
 import { Gallery } from "./gallery"
 import { type Car, halfDayRate, dayRate, rupees, type Trip, tripLink } from "@/lib/fleet"
 
 export function Specs({ car }: { car: Car }) {
-  if (!car.fuel && !car.seats && !car.transmission)
+  const year = site.fleet.find((vehicle) => vehicle.slug === car.slug)?.modelYear
+  if (!year && !car.fuel && !car.seats && !car.transmission)
     return <p className="text-sm text-secondary">Ask us about vehicle specifications</p>
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-secondary font-medium [&>span]:flex [&>span]:items-center [&>span]:gap-1.5">
+      {year && (
+        <span>
+          <CalendarDays size={16} />
+          Model year {year}
+        </span>
+      )}
       {car.fuel && (
         <span>
           <Fuel size={16} />
